@@ -230,10 +230,15 @@ class SemanticGraph:
         """Resolve a parsed command to objects.
 
         Room and relation are settled by geometry. The anchor is matched by
-        name; the target by appearance and name together. Ungated, no target
-        match is dropped for a low image similarity.
+        name; the target by appearance and name together. Objects that match
+        an exclusion are dropped before ranking. Ungated, no target match is
+        dropped for a low image similarity.
         """
-        objects = [o for o in self.objects.values() if parsed.room in ("", o.area)]
+        excluded = self._excluded(parsed)
+        objects = [
+            o for o in self.objects.values()
+            if parsed.room in ("", o.area) and o.id not in excluded
+        ]
         if parsed.anchor:
             surfaces = [s for s in self._surfaces() if parsed.room in ("", s.area)]
             anchors = self._rank(parsed.anchor, surfaces + objects)
@@ -336,23 +341,59 @@ class SemanticGraph:
         scored = [pair for pair in scored if pair[1] >= self.config.sim_min]
         return sorted(scored, key=lambda pair: -pair[1])
 
-    def _rank_objects(
-        self, text: str, objects: list, gated: bool = True
-    ) -> list[tuple[Any, float]]:
-        """Score objects by appearance and name together, best first.
+    def _fused(self, text: str) -> tuple[list[ObjectInstance], np.ndarray, np.ndarray]:
+        """Every object, its image similarity to the text, and its fused score.
 
         Image and name similarities live on different scales, so each is
-        z-scored over every object in the graph before they are mixed. Only
-        the image similarity decides whether an object is a match at all, when gated.
+        z-scored over every object in the graph before they are mixed.
         """
-        if self.encoder is None:
-            return self._rank(text, objects)
         query = self._embed(text)
         everything = list(self.objects.values())
         image = np.array([o.embedding @ query for o in everything])
         name = np.array([self._embed(o.label) @ query for o in everything])
         weight = self.config.name_weight
-        fused = (1 - weight) * _z(image) + weight * _z(name)
+        return everything, image, (1 - weight) * _z(image) + weight * _z(name)
+
+    def _excluded(self, parsed: ParsedQuery) -> set[str]:
+        """Ids of the objects that match something the command excludes.
+
+        Contrastive test: the exclusion repeats the target with the excluded
+        attribute ("can" against "red can"). An object is excluded when it
+        stands out more for the excluded description than for the target,
+        both as z-scores over the whole graph, so a red can rises when "red"
+        is added and a blue can falls. Ties, as in a graph too small for
+        z-scores to separate anything, go to the raw image similarity. With no
+        target, an exclusion drops every object it matches on appearance.
+        Without an encoder, it drops objects whose label or category is the
+        excluded text.
+        """
+        if not parsed.exclude:
+            return set()
+        if self.encoder is None:
+            return {n.id for text in parsed.exclude for n, _ in self._rank(text, list(self.objects.values()))}
+        excluded: set[str] = set()
+        if parsed.target:
+            everything, target_image, target = self._fused(parsed.target)
+        for text in parsed.exclude:
+            everything, image, score = self._fused(text)
+            if parsed.target:
+                hit = (score > target) | ((score == target) & (image > target_image))
+            else:
+                hit = image >= self.config.sim_min
+            excluded |= {o.id for o, h in zip(everything, hit) if h}
+        return excluded
+
+    def _rank_objects(
+        self, text: str, objects: list, gated: bool = True
+    ) -> list[tuple[Any, float]]:
+        """Score objects by appearance and name together, best first.
+
+        Only the image similarity decides whether an object is a match at
+        all, when gated.
+        """
+        if self.encoder is None:
+            return self._rank(text, objects)
+        everything, image, fused = self._fused(text)
         wanted = {o.id for o in objects}
         scored = [
             (o, float(score))
@@ -360,7 +401,7 @@ class SemanticGraph:
             if o.id in wanted and (not gated or similarity >= self.config.sim_min)
         ]
         return sorted(scored, key=lambda pair: -pair[1])
-
+    
     def _conformity(self, ranked: list[ObjectMatch]) -> np.ndarray:
         """Per-candidate value; the set keeps candidates at or below the cutoff."""
         scores = np.array([m.score for m in ranked])
