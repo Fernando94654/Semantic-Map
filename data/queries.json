@@ -6,7 +6,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_00"
+  "group": "attribute_00",
+  "lang": "en"
  },
  {
   "text": "tráeme la lata roja",
@@ -15,7 +16,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_00"
+  "group": "attribute_00",
+  "lang": "es"
  },
  {
   "text": "bring me the blue can",
@@ -24,7 +26,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_01"
+  "group": "attribute_01",
+  "lang": "en"
  },
  {
   "text": "tráeme la lata azul",
@@ -33,7 +36,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_01"
+  "group": "attribute_01",
+  "lang": "es"
  },
  {
   "text": "bring me the green can",
@@ -42,7 +46,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_02"
+  "group": "attribute_02",
+  "lang": "en"
  },
  {
   "text": "tráeme la lata verde",
@@ -51,7 +56,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_02"
+  "group": "attribute_02",
+  "lang": "es"
  },
  {
   "text": "bring me the orange can",
@@ -60,7 +66,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_03"
+  "group": "attribute_03",
+  "lang": "en"
  },
  {
   "text": "tráeme la lata naranja",
@@ -69,7 +76,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_03"
+  "group": "attribute_03",
+  "lang": "es"
  },
  {
   "text": "bring me the energy drink",
@@ -78,7 +86,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_04"
+  "group": "attribute_04",
+  "lang": "en"
  },
  {
   "text": "tráeme la bebida energética",
@@ -87,7 +96,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_04"
+  "group": "attribute_04",
+  "lang": "es"
  },
  {
   "text": "bring me the glass bottle of coke",
@@ -96,7 +106,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_05"
+  "group": "attribute_05",
+  "lang": "en"
  },
  {
   "text": "tráeme la botella de vidrio de coca",
@@ -105,7 +116,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_05"
+  "group": "attribute_05",
+  "lang": "es"
  },
  {
   "text": "bring me the bottle of wine",
@@ -114,7 +126,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_06"
+  "group": "attribute_06",
+  "lang": "en"
  },
  {
   "text": "tráeme la botella de vino",
@@ -123,7 +136,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_06"
+  "group": "attribute_06",
+  "lang": "es"
  },
  {
   "text": "bring me the beer",
@@ -132,7 +146,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_07"
+  "group": "attribute_07",
+  "lang": "en"
  },
  {
   "text": "tráeme la cerveza",
@@ -141,7 +156,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_07"
+  "group": "attribute_07",
+  "lang": "es"
  },
  {
   "text": "bring me the white cup",
@@ -150,7 +166,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_08"
+  "group": "attribute_08",
+  "lang": "en"
  },
  {
   "text": "tráeme la taza blanca",
@@ -159,7 +176,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_08"
+  "group": "attribute_08",
+  "lang": "es"
  },
  {
   "text": "bring me the black mug",
@@ -168,7 +186,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_09"
+  "group": "attribute_09",
+  "lang": "en"
  },
  {
   "text": "tráeme el tarro negro",
@@ -177,7 +196,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_09"
+  "group": "attribute_09",
+  "lang": "es"
  },
  {
   "text": "bring me the red mug",
@@ -186,7 +206,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_10"
+  "group": "attribute_10",
+  "lang": "en"
  },
  {
   "text": "tráeme la taza roja",
@@ -195,7 +216,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_10"
+  "group": "attribute_10",
+  "lang": "es"
  },
  {
   "text": "bring me the glass of water",
@@ -204,7 +226,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_11"
+  "group": "attribute_11",
+  "lang": "en"
  },
  {
   "text": "tráeme el vaso de agua",
@@ -213,7 +236,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_11"
+  "group": "attribute_11",
+  "lang": "es"
  },
  {
   "text": "bring me the wine glass",
@@ -222,7 +246,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_12"
+  "group": "attribute_12",
+  "lang": "en"
  },
  {
   "text": "tráeme la copa de vino",
@@ -231,7 +256,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_12"
+  "group": "attribute_12",
+  "lang": "es"
  },
  {
   "text": "bring me the spoon",
@@ -240,7 +266,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_13"
+  "group": "attribute_13",
+  "lang": "en"
  },
  {
   "text": "tráeme la cuchara",
@@ -249,7 +276,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_13"
+  "group": "attribute_13",
+  "lang": "es"
  },
  {
   "text": "bring me the knife",
@@ -258,7 +286,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_14"
+  "group": "attribute_14",
+  "lang": "en"
  },
  {
   "text": "tráeme el cuchillo",
@@ -267,7 +296,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_14"
+  "group": "attribute_14",
+  "lang": "es"
  },
  {
   "text": "bring me the fork",
@@ -276,7 +306,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_15"
+  "group": "attribute_15",
+  "lang": "en"
  },
  {
   "text": "tráeme el tenedor",
@@ -285,7 +316,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_15"
+  "group": "attribute_15",
+  "lang": "es"
  },
  {
   "text": "bring me the frying pan",
@@ -294,7 +326,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_16"
+  "group": "attribute_16",
+  "lang": "en"
  },
  {
   "text": "tráeme el sartén",
@@ -303,7 +336,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_16"
+  "group": "attribute_16",
+  "lang": "es"
  },
  {
   "text": "bring me the green apple",
@@ -312,7 +346,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_17"
+  "group": "attribute_17",
+  "lang": "en"
  },
  {
   "text": "tráeme la manzana verde",
@@ -321,7 +356,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_17"
+  "group": "attribute_17",
+  "lang": "es"
  },
  {
   "text": "bring me the red apple",
@@ -330,7 +366,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_18"
+  "group": "attribute_18",
+  "lang": "en"
  },
  {
   "text": "tráeme la manzana roja",
@@ -339,7 +376,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_18"
+  "group": "attribute_18",
+  "lang": "es"
  },
  {
   "text": "bring me the pear",
@@ -348,7 +386,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_19"
+  "group": "attribute_19",
+  "lang": "en"
  },
  {
   "text": "tráeme la pera",
@@ -357,7 +396,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_19"
+  "group": "attribute_19",
+  "lang": "es"
  },
  {
   "text": "bring me the strawberry",
@@ -366,7 +406,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_20"
+  "group": "attribute_20",
+  "lang": "en"
  },
  {
   "text": "tráeme la fresa",
@@ -375,7 +416,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_20"
+  "group": "attribute_20",
+  "lang": "es"
  },
  {
   "text": "bring me the grapes",
@@ -384,7 +426,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_21"
+  "group": "attribute_21",
+  "lang": "en"
  },
  {
   "text": "tráeme las uvas",
@@ -393,7 +436,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_21"
+  "group": "attribute_21",
+  "lang": "es"
  },
  {
   "text": "bring me the lime",
@@ -402,7 +446,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_22"
+  "group": "attribute_22",
+  "lang": "en"
  },
  {
   "text": "tráeme el limón verde",
@@ -411,7 +456,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_22"
+  "group": "attribute_22",
+  "lang": "es"
  },
  {
   "text": "bring me the yellow lemon",
@@ -420,7 +466,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_23"
+  "group": "attribute_23",
+  "lang": "en"
  },
  {
   "text": "tráeme el limón amarillo",
@@ -429,7 +476,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_23"
+  "group": "attribute_23",
+  "lang": "es"
  },
  {
   "text": "bring me the banana",
@@ -438,7 +486,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_24"
+  "group": "attribute_24",
+  "lang": "en"
  },
  {
   "text": "tráeme el plátano",
@@ -447,7 +496,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_24"
+  "group": "attribute_24",
+  "lang": "es"
  },
  {
   "text": "bring me the orange",
@@ -456,7 +506,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_25"
+  "group": "attribute_25",
+  "lang": "en"
  },
  {
   "text": "tráeme la naranja",
@@ -465,7 +516,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_25"
+  "group": "attribute_25",
+  "lang": "es"
  },
  {
   "text": "bring me the loaf of bread",
@@ -474,7 +526,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_26"
+  "group": "attribute_26",
+  "lang": "en"
  },
  {
   "text": "tráeme el pan",
@@ -483,7 +536,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_26"
+  "group": "attribute_26",
+  "lang": "es"
  },
  {
   "text": "bring me the ketchup bottle",
@@ -492,7 +546,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_27"
+  "group": "attribute_27",
+  "lang": "en"
  },
  {
   "text": "tráeme la cátsup",
@@ -501,7 +556,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_27"
+  "group": "attribute_27",
+  "lang": "es"
  },
  {
   "text": "bring me the box of pasta",
@@ -510,7 +566,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_28"
+  "group": "attribute_28",
+  "lang": "en"
  },
  {
   "text": "tráeme la caja de pasta",
@@ -519,7 +576,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_28"
+  "group": "attribute_28",
+  "lang": "es"
  },
  {
   "text": "bring me the soup can",
@@ -528,7 +586,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_29"
+  "group": "attribute_29",
+  "lang": "en"
  },
  {
   "text": "tráeme la lata de sopa",
@@ -537,7 +596,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_29"
+  "group": "attribute_29",
+  "lang": "es"
  },
  {
   "text": "bring me the chocolate bar",
@@ -546,7 +606,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_30"
+  "group": "attribute_30",
+  "lang": "en"
  },
  {
   "text": "tráeme la barra de chocolate",
@@ -555,7 +616,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_30"
+  "group": "attribute_30",
+  "lang": "es"
  },
  {
   "text": "bring me the cookie",
@@ -564,7 +626,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_31"
+  "group": "attribute_31",
+  "lang": "en"
  },
  {
   "text": "tráeme la galleta",
@@ -573,7 +636,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_31"
+  "group": "attribute_31",
+  "lang": "es"
  },
  {
   "text": "bring me the cereal box",
@@ -582,7 +646,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_32"
+  "group": "attribute_32",
+  "lang": "en"
  },
  {
   "text": "tráeme la caja de cereal",
@@ -591,7 +656,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_32"
+  "group": "attribute_32",
+  "lang": "es"
  },
  {
   "text": "bring me the milk carton",
@@ -600,7 +666,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_33"
+  "group": "attribute_33",
+  "lang": "en"
  },
  {
   "text": "tráeme la leche",
@@ -609,7 +676,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_33"
+  "group": "attribute_33",
+  "lang": "es"
  },
  {
   "text": "bring me the orange juice",
@@ -618,7 +686,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_34"
+  "group": "attribute_34",
+  "lang": "en"
  },
  {
   "text": "tráeme el jugo de naranja",
@@ -627,7 +696,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_34"
+  "group": "attribute_34",
+  "lang": "es"
  },
  {
   "text": "bring me the water bottle",
@@ -636,7 +706,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_35"
+  "group": "attribute_35",
+  "lang": "en"
  },
  {
   "text": "tráeme la botella de agua",
@@ -645,7 +716,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_35"
+  "group": "attribute_35",
+  "lang": "es"
  },
  {
   "text": "bring me the bag of potato chips",
@@ -654,7 +726,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_36"
+  "group": "attribute_36",
+  "lang": "en"
  },
  {
   "text": "tráeme la bolsa de papas",
@@ -663,7 +736,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_36"
+  "group": "attribute_36",
+  "lang": "es"
  },
  {
   "text": "bring me the pringles",
@@ -672,7 +746,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_37"
+  "group": "attribute_37",
+  "lang": "en"
  },
  {
   "text": "tráeme las pringles",
@@ -681,7 +756,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_37"
+  "group": "attribute_37",
+  "lang": "es"
  },
  {
   "text": "bring me the laundry detergent",
@@ -690,7 +766,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_38"
+  "group": "attribute_38",
+  "lang": "en"
  },
  {
   "text": "tráeme el detergente",
@@ -699,7 +776,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_38"
+  "group": "attribute_38",
+  "lang": "es"
  },
  {
   "text": "bring me the spray bottle",
@@ -708,7 +786,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_39"
+  "group": "attribute_39",
+  "lang": "en"
  },
  {
   "text": "tráeme el atomizador",
@@ -717,7 +796,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_39"
+  "group": "attribute_39",
+  "lang": "es"
  },
  {
   "text": "bring me the toilet paper",
@@ -726,7 +806,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_40"
+  "group": "attribute_40",
+  "lang": "en"
  },
  {
   "text": "tráeme el papel de baño",
@@ -735,7 +816,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_40"
+  "group": "attribute_40",
+  "lang": "es"
  },
  {
   "text": "bring me the toothpaste",
@@ -744,7 +826,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_41"
+  "group": "attribute_41",
+  "lang": "en"
  },
  {
   "text": "tráeme la pasta de dientes",
@@ -753,7 +836,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_41"
+  "group": "attribute_41",
+  "lang": "es"
  },
  {
   "text": "bring me the dish soap",
@@ -762,7 +846,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_42"
+  "group": "attribute_42",
+  "lang": "en"
  },
  {
   "text": "tráeme el jabón para trastes",
@@ -771,7 +856,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_42"
+  "group": "attribute_42",
+  "lang": "es"
  },
  {
   "text": "bring me the sponge",
@@ -780,7 +866,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_43"
+  "group": "attribute_43",
+  "lang": "en"
  },
  {
   "text": "tráeme la esponja",
@@ -789,7 +876,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_43"
+  "group": "attribute_43",
+  "lang": "es"
  },
  {
   "text": "bring me the red t-shirt",
@@ -798,7 +886,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_44"
+  "group": "attribute_44",
+  "lang": "en"
  },
  {
   "text": "tráeme la playera roja",
@@ -807,7 +896,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_44"
+  "group": "attribute_44",
+  "lang": "es"
  },
  {
   "text": "bring me the green t-shirt",
@@ -816,7 +906,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_45"
+  "group": "attribute_45",
+  "lang": "en"
  },
  {
   "text": "tráeme la playera verde",
@@ -825,7 +916,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_45"
+  "group": "attribute_45",
+  "lang": "es"
  },
  {
   "text": "bring me the jeans",
@@ -834,7 +926,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_46"
+  "group": "attribute_46",
+  "lang": "en"
  },
  {
   "text": "tráeme los jeans",
@@ -843,7 +936,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_46"
+  "group": "attribute_46",
+  "lang": "es"
  },
  {
   "text": "bring me the black socks",
@@ -852,7 +946,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_47"
+  "group": "attribute_47",
+  "lang": "en"
  },
  {
   "text": "tráeme los calcetines negros",
@@ -861,7 +956,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_47"
+  "group": "attribute_47",
+  "lang": "es"
  },
  {
   "text": "bring me the cap",
@@ -870,7 +966,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_48"
+  "group": "attribute_48",
+  "lang": "en"
  },
  {
   "text": "tráeme la gorra",
@@ -879,7 +976,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_48"
+  "group": "attribute_48",
+  "lang": "es"
  },
  {
   "text": "bring me the remote control",
@@ -888,7 +986,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_49"
+  "group": "attribute_49",
+  "lang": "en"
  },
  {
   "text": "tráeme el control remoto",
@@ -897,7 +996,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_49"
+  "group": "attribute_49",
+  "lang": "es"
  },
  {
   "text": "bring me the phone",
@@ -906,7 +1006,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_50"
+  "group": "attribute_50",
+  "lang": "en"
  },
  {
   "text": "tráeme el celular",
@@ -915,7 +1016,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_50"
+  "group": "attribute_50",
+  "lang": "es"
  },
  {
   "text": "bring me the scissors",
@@ -924,7 +1026,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_51"
+  "group": "attribute_51",
+  "lang": "en"
  },
  {
   "text": "tráeme las tijeras",
@@ -933,7 +1036,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_51"
+  "group": "attribute_51",
+  "lang": "es"
  },
  {
   "text": "bring me the basketball",
@@ -942,7 +1046,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_52"
+  "group": "attribute_52",
+  "lang": "en"
  },
  {
   "text": "tráeme el balón",
@@ -951,7 +1056,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_52"
+  "group": "attribute_52",
+  "lang": "es"
  },
  {
   "text": "bring me the teddy bear",
@@ -960,7 +1066,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_53"
+  "group": "attribute_53",
+  "lang": "en"
  },
  {
   "text": "tráeme el oso de peluche",
@@ -969,7 +1076,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_53"
+  "group": "attribute_53",
+  "lang": "es"
  },
  {
   "text": "bring me the pen",
@@ -978,7 +1086,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_54"
+  "group": "attribute_54",
+  "lang": "en"
  },
  {
   "text": "tráeme la pluma",
@@ -987,7 +1096,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_54"
+  "group": "attribute_54",
+  "lang": "es"
  },
  {
   "text": "bring me the white candle",
@@ -996,7 +1106,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_55"
+  "group": "attribute_55",
+  "lang": "en"
  },
  {
   "text": "tráeme la vela blanca",
@@ -1005,7 +1116,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_55"
+  "group": "attribute_55",
+  "lang": "es"
  },
  {
   "text": "bring me the book",
@@ -1014,7 +1126,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_56"
+  "group": "attribute_56",
+  "lang": "en"
  },
  {
   "text": "tráeme el libro",
@@ -1023,7 +1136,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_56"
+  "group": "attribute_56",
+  "lang": "es"
  },
  {
   "text": "bring me the towel",
@@ -1032,7 +1146,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_57"
+  "group": "attribute_57",
+  "lang": "en"
  },
  {
   "text": "tráeme la toalla",
@@ -1041,7 +1156,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_57"
+  "group": "attribute_57",
+  "lang": "es"
  },
  {
   "text": "bring me the plate",
@@ -1050,7 +1166,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_58"
+  "group": "attribute_58",
+  "lang": "en"
  },
  {
   "text": "tráeme el plato",
@@ -1059,7 +1176,8 @@
   ],
   "type": "attribute",
   "split": "calibration",
-  "group": "attribute_58"
+  "group": "attribute_58",
+  "lang": "es"
  },
  {
   "text": "bring me the bowl",
@@ -1068,7 +1186,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_59"
+  "group": "attribute_59",
+  "lang": "en"
  },
  {
   "text": "tráeme el tazón",
@@ -1077,7 +1196,8 @@
   ],
   "type": "attribute",
   "split": "test",
-  "group": "attribute_59"
+  "group": "attribute_59",
+  "lang": "es"
  },
  {
   "text": "bring me the drink in the living room",
@@ -1086,7 +1206,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_00"
+  "group": "room_00",
+  "lang": "en"
  },
  {
   "text": "tráeme la bebida de la sala",
@@ -1095,7 +1216,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_00"
+  "group": "room_00",
+  "lang": "es"
  },
  {
   "text": "bring me the fruit in the bedroom",
@@ -1104,7 +1226,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_01"
+  "group": "room_01",
+  "lang": "en"
  },
  {
   "text": "tráeme la fruta del cuarto",
@@ -1113,7 +1236,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_01"
+  "group": "room_01",
+  "lang": "es"
  },
  {
   "text": "bring me the shirt in the laundry room",
@@ -1123,7 +1247,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_02"
+  "group": "room_02",
+  "lang": "en"
  },
  {
   "text": "tráeme la camisa del cuarto de lavado",
@@ -1133,7 +1258,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_02"
+  "group": "room_02",
+  "lang": "es"
  },
  {
   "text": "bring me the cup in the living room",
@@ -1142,7 +1268,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_03"
+  "group": "room_03",
+  "lang": "en"
  },
  {
   "text": "tráeme la taza de la sala",
@@ -1151,7 +1278,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_03"
+  "group": "room_03",
+  "lang": "es"
  },
  {
   "text": "bring me the mug in the kitchen",
@@ -1161,7 +1289,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_04"
+  "group": "room_04",
+  "lang": "en"
  },
  {
   "text": "tráeme la taza de la cocina",
@@ -1171,7 +1300,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_04"
+  "group": "room_04",
+  "lang": "es"
  },
  {
   "text": "bring me the snack in the living room",
@@ -1182,7 +1312,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_05"
+  "group": "room_05",
+  "lang": "en"
  },
  {
   "text": "tráeme el snack de la sala",
@@ -1193,7 +1324,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_05"
+  "group": "room_05",
+  "lang": "es"
  },
  {
   "text": "bring me the bottle in the laundry room",
@@ -1204,7 +1336,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_06"
+  "group": "room_06",
+  "lang": "en"
  },
  {
   "text": "tráeme la botella del cuarto de lavado",
@@ -1215,7 +1348,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_06"
+  "group": "room_06",
+  "lang": "es"
  },
  {
   "text": "bring me the red thing in the laundry room",
@@ -1224,7 +1358,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_07"
+  "group": "room_07",
+  "lang": "en"
  },
  {
   "text": "tráeme la cosa roja del cuarto de lavado",
@@ -1233,7 +1368,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_07"
+  "group": "room_07",
+  "lang": "es"
  },
  {
   "text": "bring me the cleaning product in the kitchen",
@@ -1242,7 +1378,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_08"
+  "group": "room_08",
+  "lang": "en"
  },
  {
   "text": "tráeme el producto de limpieza de la cocina",
@@ -1251,7 +1388,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_08"
+  "group": "room_08",
+  "lang": "es"
  },
  {
   "text": "bring me the book in the bedroom",
@@ -1260,7 +1398,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_09"
+  "group": "room_09",
+  "lang": "en"
  },
  {
   "text": "tráeme el libro de la recámara",
@@ -1269,7 +1408,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_09"
+  "group": "room_09",
+  "lang": "es"
  },
  {
   "text": "bring me the can in the kitchen",
@@ -1283,7 +1423,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_10"
+  "group": "room_10",
+  "lang": "en"
  },
  {
   "text": "tráeme la lata de la cocina",
@@ -1297,7 +1438,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_10"
+  "group": "room_10",
+  "lang": "es"
  },
  {
   "text": "bring me the fruit in the kitchen",
@@ -1313,7 +1455,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_11"
+  "group": "room_11",
+  "lang": "en"
  },
  {
   "text": "tráeme la fruta de la cocina",
@@ -1329,7 +1472,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_11"
+  "group": "room_11",
+  "lang": "es"
  },
  {
   "text": "bring me the pen in the bedroom",
@@ -1338,7 +1482,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_12"
+  "group": "room_12",
+  "lang": "en"
  },
  {
   "text": "tráeme la pluma de la recámara",
@@ -1347,7 +1492,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_12"
+  "group": "room_12",
+  "lang": "es"
  },
  {
   "text": "bring me the toy in the living room",
@@ -1357,7 +1503,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_13"
+  "group": "room_13",
+  "lang": "en"
  },
  {
   "text": "tráeme el juguete de la sala",
@@ -1367,7 +1514,8 @@
   ],
   "type": "room",
   "split": "test",
-  "group": "room_13"
+  "group": "room_13",
+  "lang": "es"
  },
  {
   "text": "bring me the hat in the living room",
@@ -1376,7 +1524,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_14"
+  "group": "room_14",
+  "lang": "en"
  },
  {
   "text": "tráeme el gorro de la sala",
@@ -1385,7 +1534,8 @@
   ],
   "type": "room",
   "split": "calibration",
-  "group": "room_14"
+  "group": "room_14",
+  "lang": "es"
  },
  {
   "text": "bring me the drink on the counter",
@@ -1395,7 +1545,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_00"
+  "group": "spatial_00",
+  "lang": "en"
  },
  {
   "text": "tráeme la bebida en la barra",
@@ -1405,7 +1556,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_00"
+  "group": "spatial_00",
+  "lang": "es"
  },
  {
   "text": "bring me the fruit on the counter",
@@ -1417,7 +1569,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_01"
+  "group": "spatial_01",
+  "lang": "en"
  },
  {
   "text": "tráeme la fruta de la barra",
@@ -1429,7 +1582,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_01"
+  "group": "spatial_01",
+  "lang": "es"
  },
  {
   "text": "bring me the fruit on the dinner table",
@@ -1438,7 +1592,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_02"
+  "group": "spatial_02",
+  "lang": "en"
  },
  {
   "text": "tráeme la fruta de la mesa del comedor",
@@ -1447,7 +1602,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_02"
+  "group": "spatial_02",
+  "lang": "es"
  },
  {
   "text": "bring me the mug on the dinner table",
@@ -1457,7 +1613,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_03"
+  "group": "spatial_03",
+  "lang": "en"
  },
  {
   "text": "tráeme la taza de la mesa del comedor",
@@ -1467,7 +1624,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_03"
+  "group": "spatial_03",
+  "lang": "es"
  },
  {
   "text": "bring me the drink on the coffee table",
@@ -1476,7 +1634,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_04"
+  "group": "spatial_04",
+  "lang": "en"
  },
  {
   "text": "tráeme la bebida en la mesa de centro",
@@ -1485,7 +1644,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_04"
+  "group": "spatial_04",
+  "lang": "es"
  },
  {
   "text": "bring me the snack on the coffee table",
@@ -1495,7 +1655,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_05"
+  "group": "spatial_05",
+  "lang": "en"
  },
  {
   "text": "tráeme el snack de la mesa de centro",
@@ -1505,7 +1666,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_05"
+  "group": "spatial_05",
+  "lang": "es"
  },
  {
   "text": "bring me the clothes on the washing machine",
@@ -1517,7 +1679,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_06"
+  "group": "spatial_06",
+  "lang": "en"
  },
  {
   "text": "tráeme la ropa sobre la lavadora",
@@ -1529,7 +1692,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_06"
+  "group": "spatial_06",
+  "lang": "es"
  },
  {
   "text": "bring me the bottle on the shelf",
@@ -1540,7 +1704,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_07"
+  "group": "spatial_07",
+  "lang": "en"
  },
  {
   "text": "tráeme la botella en el estante",
@@ -1551,7 +1716,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_07"
+  "group": "spatial_07",
+  "lang": "es"
  },
  {
   "text": "bring me the cloth next to the scissors",
@@ -1560,7 +1726,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_08"
+  "group": "spatial_08",
+  "lang": "en"
  },
  {
   "text": "tráeme la tela junto a las tijeras",
@@ -1569,7 +1736,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_08"
+  "group": "spatial_08",
+  "lang": "es"
  },
  {
   "text": "bring me the fruit next to the frying pan",
@@ -1582,7 +1750,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_09"
+  "group": "spatial_09",
+  "lang": "en"
  },
  {
   "text": "tráeme la fruta junto al sartén",
@@ -1595,7 +1764,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_09"
+  "group": "spatial_09",
+  "lang": "es"
  },
  {
   "text": "bring me the cutlery on the dinner table",
@@ -1606,7 +1776,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_10"
+  "group": "spatial_10",
+  "lang": "en"
  },
  {
   "text": "tráeme los cubiertos de la mesa del comedor",
@@ -1617,7 +1788,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_10"
+  "group": "spatial_10",
+  "lang": "es"
  },
  {
   "text": "bring me the fruit on the bed",
@@ -1626,7 +1798,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_11"
+  "group": "spatial_11",
+  "lang": "en"
  },
  {
   "text": "tráeme la fruta sobre la cama",
@@ -1635,7 +1808,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_11"
+  "group": "spatial_11",
+  "lang": "es"
  },
  {
   "text": "bring me the toy on the sofa",
@@ -1644,7 +1818,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_12"
+  "group": "spatial_12",
+  "lang": "en"
  },
  {
   "text": "tráeme el juguete en el sofá",
@@ -1653,7 +1828,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_12"
+  "group": "spatial_12",
+  "lang": "es"
  },
  {
   "text": "bring me the food in the cabinet",
@@ -1664,7 +1840,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_13"
+  "group": "spatial_13",
+  "lang": "en"
  },
  {
   "text": "tráeme la comida en el gabinete",
@@ -1675,7 +1852,8 @@
   ],
   "type": "spatial",
   "split": "test",
-  "group": "spatial_13"
+  "group": "spatial_13",
+  "lang": "es"
  },
  {
   "text": "bring me the can next to the pepsi",
@@ -1687,7 +1865,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_14"
+  "group": "spatial_14",
+  "lang": "en"
  },
  {
   "text": "tráeme la lata junto a la pepsi",
@@ -1699,7 +1878,8 @@
   ],
   "type": "spatial",
   "split": "calibration",
-  "group": "spatial_14"
+  "group": "spatial_14",
+  "lang": "es"
  },
  {
   "text": "bring me something to drink",
@@ -1718,7 +1898,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_00"
+  "group": "abstract_00",
+  "lang": "en"
  },
  {
   "text": "tráeme algo de tomar",
@@ -1737,7 +1918,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_00"
+  "group": "abstract_00",
+  "lang": "es"
  },
  {
   "text": "bring me something to eat",
@@ -1763,7 +1945,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_01"
+  "group": "abstract_01",
+  "lang": "en"
  },
  {
   "text": "tráeme algo de comer",
@@ -1789,7 +1972,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_01"
+  "group": "abstract_01",
+  "lang": "es"
  },
  {
   "text": "bring me something to clean the table",
@@ -1800,7 +1984,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_02"
+  "group": "abstract_02",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para limpiar la mesa",
@@ -1811,7 +1996,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_02"
+  "group": "abstract_02",
+  "lang": "es"
  },
  {
   "text": "bring me something to cut paper",
@@ -1820,7 +2006,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_03"
+  "group": "abstract_03",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para cortar papel",
@@ -1829,7 +2016,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_03"
+  "group": "abstract_03",
+  "lang": "es"
  },
  {
   "text": "bring me something to write with",
@@ -1838,7 +2026,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_04"
+  "group": "abstract_04",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para escribir",
@@ -1847,7 +2036,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_04"
+  "group": "abstract_04",
+  "lang": "es"
  },
  {
   "text": "bring me something to wear",
@@ -1860,7 +2050,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_05"
+  "group": "abstract_05",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para ponerme",
@@ -1873,7 +2064,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_05"
+  "group": "abstract_05",
+  "lang": "es"
  },
  {
   "text": "bring me something to play with",
@@ -1883,7 +2075,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_06"
+  "group": "abstract_06",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para jugar",
@@ -1893,7 +2086,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_06"
+  "group": "abstract_06",
+  "lang": "es"
  },
  {
   "text": "bring me something to read",
@@ -1902,7 +2096,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_07"
+  "group": "abstract_07",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para leer",
@@ -1911,7 +2106,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_07"
+  "group": "abstract_07",
+  "lang": "es"
  },
  {
   "text": "bring me something to brush my teeth",
@@ -1920,7 +2116,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_08"
+  "group": "abstract_08",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para lavarme los dientes",
@@ -1929,7 +2126,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_08"
+  "group": "abstract_08",
+  "lang": "es"
  },
  {
   "text": "bring me something to change the TV channel",
@@ -1938,7 +2136,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_09"
+  "group": "abstract_09",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para cambiar el canal de la tele",
@@ -1947,7 +2146,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_09"
+  "group": "abstract_09",
+  "lang": "es"
  },
  {
   "text": "bring me something to call someone",
@@ -1956,7 +2156,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_10"
+  "group": "abstract_10",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para llamar a alguien",
@@ -1965,7 +2166,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_10"
+  "group": "abstract_10",
+  "lang": "es"
  },
  {
   "text": "bring me something to light the room",
@@ -1974,7 +2176,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_11"
+  "group": "abstract_11",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para iluminar el cuarto",
@@ -1983,7 +2186,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_11"
+  "group": "abstract_11",
+  "lang": "es"
  },
  {
   "text": "bring me something to fry eggs",
@@ -1992,7 +2196,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_12"
+  "group": "abstract_12",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para freír huevos",
@@ -2001,7 +2206,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_12"
+  "group": "abstract_12",
+  "lang": "es"
  },
  {
   "text": "bring me an alcoholic drink",
@@ -2011,7 +2217,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_13"
+  "group": "abstract_13",
+  "lang": "en"
  },
  {
   "text": "tráeme una bebida con alcohol",
@@ -2021,7 +2228,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_13"
+  "group": "abstract_13",
+  "lang": "es"
  },
  {
   "text": "bring me a sweet snack",
@@ -2031,7 +2239,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_14"
+  "group": "abstract_14",
+  "lang": "en"
  },
  {
   "text": "tráeme un snack dulce",
@@ -2041,7 +2250,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_14"
+  "group": "abstract_14",
+  "lang": "es"
  },
  {
   "text": "bring me a citrus fruit",
@@ -2052,7 +2262,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_15"
+  "group": "abstract_15",
+  "lang": "en"
  },
  {
   "text": "tráeme un cítrico",
@@ -2063,7 +2274,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_15"
+  "group": "abstract_15",
+  "lang": "es"
  },
  {
   "text": "bring me something to dry my hands",
@@ -2072,7 +2284,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_16"
+  "group": "abstract_16",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para secarme las manos",
@@ -2081,7 +2294,8 @@
   ],
   "type": "abstract",
   "split": "calibration",
-  "group": "abstract_16"
+  "group": "abstract_16",
+  "lang": "es"
  },
  {
   "text": "bring me something to eat soup with",
@@ -2091,7 +2305,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_17"
+  "group": "abstract_17",
+  "lang": "en"
  },
  {
   "text": "tráeme algo para comer sopa",
@@ -2101,7 +2316,8 @@
   ],
   "type": "abstract",
   "split": "test",
-  "group": "abstract_17"
+  "group": "abstract_17",
+  "lang": "es"
  },
  {
   "text": "bring me a can that is not red",
@@ -2113,7 +2329,8 @@
   ],
   "type": "negation",
   "split": "calibration",
-  "group": "negation_00"
+  "group": "negation_00",
+  "lang": "en"
  },
  {
   "text": "tráeme una lata que no sea roja",
@@ -2125,7 +2342,8 @@
   ],
   "type": "negation",
   "split": "calibration",
-  "group": "negation_00"
+  "group": "negation_00",
+  "lang": "es"
  },
  {
   "text": "bring me a mug that is not black",
@@ -2135,7 +2353,8 @@
   ],
   "type": "negation",
   "split": "test",
-  "group": "negation_01"
+  "group": "negation_01",
+  "lang": "en"
  },
  {
   "text": "tráeme una taza que no sea negra",
@@ -2145,7 +2364,8 @@
   ],
   "type": "negation",
   "split": "test",
-  "group": "negation_01"
+  "group": "negation_01",
+  "lang": "es"
  },
  {
   "text": "bring me an apple that is not red",
@@ -2154,7 +2374,8 @@
   ],
   "type": "negation",
   "split": "calibration",
-  "group": "negation_02"
+  "group": "negation_02",
+  "lang": "en"
  },
  {
   "text": "tráeme una manzana que no sea roja",
@@ -2163,7 +2384,8 @@
   ],
   "type": "negation",
   "split": "calibration",
-  "group": "negation_02"
+  "group": "negation_02",
+  "lang": "es"
  },
  {
   "text": "bring me a t-shirt that is not green",
@@ -2172,7 +2394,8 @@
   ],
   "type": "negation",
   "split": "test",
-  "group": "negation_03"
+  "group": "negation_03",
+  "lang": "en"
  },
  {
   "text": "tráeme una playera que no sea verde",
@@ -2181,7 +2404,8 @@
   ],
   "type": "negation",
   "split": "test",
-  "group": "negation_03"
+  "group": "negation_03",
+  "lang": "es"
  },
  {
   "text": "bring me a drink without alcohol",
@@ -2198,7 +2422,8 @@
   ],
   "type": "negation",
   "split": "calibration",
-  "group": "negation_04"
+  "group": "negation_04",
+  "lang": "en"
  },
  {
   "text": "tráeme una bebida sin alcohol",
@@ -2215,7 +2440,8 @@
   ],
   "type": "negation",
   "split": "calibration",
-  "group": "negation_04"
+  "group": "negation_04",
+  "lang": "es"
  },
  {
   "text": "bring me a fruit that is not yellow",
@@ -2230,7 +2456,8 @@
   ],
   "type": "negation",
   "split": "test",
-  "group": "negation_05"
+  "group": "negation_05",
+  "lang": "en"
  },
  {
   "text": "tráeme una fruta que no sea amarilla",
@@ -2245,7 +2472,8 @@
   ],
   "type": "negation",
   "split": "test",
-  "group": "negation_05"
+  "group": "negation_05",
+  "lang": "es"
  },
  {
   "text": "bring me a bottle that is not plastic",
@@ -2255,7 +2483,8 @@
   ],
   "type": "negation",
   "split": "calibration",
-  "group": "negation_06"
+  "group": "negation_06",
+  "lang": "en"
  },
  {
   "text": "tráeme una botella que no sea de plástico",
@@ -2265,7 +2494,8 @@
   ],
   "type": "negation",
   "split": "calibration",
-  "group": "negation_06"
+  "group": "negation_06",
+  "lang": "es"
  },
  {
   "text": "bring me a glass without wine",
@@ -2274,7 +2504,8 @@
   ],
   "type": "negation",
   "split": "test",
-  "group": "negation_07"
+  "group": "negation_07",
+  "lang": "en"
  },
  {
   "text": "tráeme un vaso sin vino",
@@ -2283,6 +2514,7 @@
   ],
   "type": "negation",
   "split": "test",
-  "group": "negation_07"
+  "group": "negation_07",
+  "lang": "es"
  }
 ]
