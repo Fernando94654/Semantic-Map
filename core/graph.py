@@ -13,7 +13,7 @@ from typing import Any, Optional
 
 import numpy as np
 
-from core import conformal
+from core import allocation, conformal
 from core.config import SemanticMapConfig
 from core.serialize import rooms_from_layout
 from core.types import (
@@ -38,10 +38,12 @@ Every value must be in English: translate the command first if it is in another 
 - anchor: the object or piece of furniture it is located relative to. Never a room. Empty if none.
 - relation: "on" or "next_to" when there is an anchor, otherwise empty.
 - room: one of {rooms} when the command names a room, otherwise empty.
+- exclude: what the object must not be, each as the target plus the excluded attribute. Empty list if nothing is excluded.
 
-"bring me the red drink in the kitchen" -> target "red drink", anchor "", relation "", room "kitchen"
-"lo que está al lado de la cama" -> target "", anchor "bed", relation "next_to", room ""
-"dame la taza que está sobre la mesa de la sala" -> target "cup", anchor "table", relation "on", room "living_room"
+"bring me the red drink in the kitchen" -> target "red drink", anchor "", relation "", room "kitchen", exclude []
+"lo que está al lado de la cama" -> target "", anchor "bed", relation "next_to", room "", exclude []
+"dame la taza que está sobre la mesa de la sala" -> target "cup", anchor "table", relation "on", room "living_room", exclude []
+"tráeme una lata que no sea roja" -> target "can", anchor "", relation "", room "", exclude ["red can"]
 
 Command: {text}"""
 
@@ -52,8 +54,9 @@ PARSE_SCHEMA = {
         "anchor": {"type": "string"},
         "relation": {"type": "string", "enum": ["", "on", "next_to"]},
         "room": {"type": "string"},
+        "exclude": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["target", "anchor", "relation", "room"],
+    "required": ["target", "anchor", "relation", "room", "exclude"],
 }
 
 VERIFY_PROMPT = """The image is a grid of {n} photos, each with its number in a yellow box at its top-left corner.
@@ -211,14 +214,17 @@ class SemanticGraph:
     # --- commands: parse is the slow LLM call, select is pure ---
 
     def parse(self, text: str) -> ParsedQuery:
-        """Split a command into target, anchor, relation and room."""
+        """Split a command into target, anchor, relation, room and exclusions."""
         if self.llm is None:
             return ParsedQuery(target=text)
         if text in self.parse_cache:
             return self.parse_cache[text]
         rooms = [r.name for r in self.rooms.values() if r.polygon]
         answer = self.llm.complete_json(PARSE_PROMPT.format(rooms=rooms, text=text), PARSE_SCHEMA)
-        parsed = ParsedQuery(**{k: answer.get(k, "") for k in PARSE_SCHEMA["properties"]})
+        parsed = ParsedQuery(
+            **{k: answer.get(k, "") for k in PARSE_SCHEMA["properties"] if k != "exclude"},
+            exclude=[e.strip() for e in answer.get("exclude", []) if e.strip()],
+        )
         if parsed.room not in rooms:
             parsed.room = ""
         self.parse_cache[text] = parsed
@@ -260,26 +266,48 @@ class SemanticGraph:
 
     def answer(self, text: str) -> Answer:
         """Resolve a command to one object, candidates to ask about, or nothing."""
-        parsed = self.parse(text)
-        if not parsed.target:
-            return Answer("list", self.select(parsed, len(self.objects)))
-        kept = self.candidates(parsed)
-        if not kept:
-            return Answer("not_found")
-        # A small calibrated set means CLIP is sure enough; a large one buys a VLM look.
-        if len(kept) <= self.config.escalate_above or self.vlm is None:
-            return Answer("found", kept[:1])
-        shown = kept[: self.config.max_candidates]
-        chosen = self.verify(text, shown)
-        return Answer("found", [chosen], True) if chosen else Answer("ask", kept, True)
+        return self.answer_batch([text])[0]
+
+    def answer_batch(self, texts: list[str], budget: Optional[int] = None) -> list[Answer]:
+        """Resolve several commands that share one VLM budget.
+
+        Every command is parsed and narrowed to its calibrated set first. Those
+        whose set is too large to trust, and whose kind the VLM helps, are the
+        escalation candidates. With no budget all of them go to the VLM. With a
+        budget, measured in grid cells (core.allocation.grid_tiles), an exact
+        0/1 knapsack picks the ones with the largest expected gain that fit; the
+        rest are answered by CLIP's top match. Deterministic for fixed parses.
+        """
+        plans = [self._plan(text) for text in texts]
+        chosen = set(self._allocate(plans, budget))
+        answers = []
+        for i, (text, (parsed, kept, final)) in enumerate(zip(texts, plans)):
+            if final is not None:
+                answers.append(final)
+            elif i not in chosen:
+                answers.append(Answer("found", kept[:1]))
+            else:
+                picked = self.verify(text, kept[: self.config.max_candidates])
+                answers.append(Answer("found", [picked], True) if picked else Answer("ask", kept, True))
+        return answers
+
+    def allocate(self, texts: list[str], budget: Optional[int] = None) -> list[int]:
+        """Indices of the commands that would get the VLM under the budget. Calls no VLM."""
+        return self._allocate([self._plan(text) for text in texts], budget)
+
+    def escalation_cost(self, text: str) -> int:
+        """Grid cells the VLM would receive for this command, 0 when it is not escalated."""
+        parsed, kept, final = self._plan(text)
+        return self._cost(kept) if final is None and self._escalates(parsed, kept) else 0
 
     def candidates(self, parsed: ParsedQuery) -> list[ObjectMatch]:
         """The conformal set: ranked matches the calibrated cutoff keeps, or the top one.
 
-        Ungated, so the cutoff alone decides and every right object has a finite score.
+        Ungated, so the cutoff alone decides and every right object has a finite
+        score. With Mondrian calibration the cutoff is the one of the command's kind.
         """
         ranked = self.select(parsed, len(self.objects), gated=False)
-        cutoff = self.config.conformal_cutoff
+        cutoff = self._cutoff(parsed.kind)
         if cutoff is None:
             return ranked[:1]
         return [m for m, value in zip(ranked, self._conformity(ranked)) if value <= cutoff]
@@ -297,16 +325,71 @@ class SemanticGraph:
         return kept[int(chosen) - 1] if chosen in numbers else None
 
     def calibrate(self, commands: list[tuple[str, set[str]]]) -> float:
-        """Fit the candidate-set cutoff on commands paired with the ids of their right objects."""
+        """Fit the candidate-set cutoff on commands paired with the ids of their right objects.
+
+        Always fits the pooled cutoff. With `mondrian`, also one cutoff per
+        command kind that has at least `min_kind_calibration` commands; smaller
+        kinds fall back to the pooled one. Returns the pooled cutoff.
+        """
+        by_kind: dict[str, list[float]] = {}
         nonconformity = []
         for text, right in commands:
-            ranked = self.select(self.parse(text), len(self.objects), gated=False)
+            parsed = self.parse(text)
+            ranked = self.select(parsed, len(self.objects), gated=False)
             values = [v for m, v in zip(ranked, self._conformity(ranked)) if m.obj.id in right]
-            nonconformity.append(min(values, default=math.inf))
+            value = min(values, default=math.inf)
+            nonconformity.append(value)
+            by_kind.setdefault(parsed.kind, []).append(value)
         self.config.conformal_cutoff = conformal.quantile(nonconformity, self.config.alpha)
+        self.config.conformal_cutoffs = {
+            kind: conformal.quantile(values, self.config.alpha)
+            for kind, values in sorted(by_kind.items())
+            if self.config.mondrian and len(values) >= self.config.min_kind_calibration
+        }
         return self.config.conformal_cutoff
 
     # --- internals ---
+
+    def _plan(self, text: str) -> tuple[ParsedQuery, list[ObjectMatch], Optional[Answer]]:
+        """Parse and narrow one command; the Answer is set when no VLM decision is left."""
+        parsed = self.parse(text)
+        if not parsed.target:
+            return parsed, [], Answer("list", self.select(parsed, len(self.objects)))
+        kept = self.candidates(parsed)
+        if not kept:
+            return parsed, kept, Answer("not_found")
+        return parsed, kept, None
+
+    def _allocate(self, plans: list, budget: Optional[int]) -> list[int]:
+        """Escalation candidates, all of them or the knapsack's choice under a budget."""
+        waiting = [
+            i for i, (parsed, kept, final) in enumerate(plans)
+            if final is None and self._escalates(parsed, kept)
+        ]
+        if budget is None:
+            return waiting
+        gains = [self._gain(plans[i][0]) for i in waiting]
+        costs = [self._cost(plans[i][1]) for i in waiting]
+        return [waiting[j] for j in allocation.knapsack(gains, costs, budget)]
+
+    def _escalates(self, parsed: ParsedQuery, kept: list[ObjectMatch]) -> bool:
+        """A set too large to trust, a VLM to ask, and a kind the VLM helps."""
+        if self.vlm is None or len(kept) <= self.config.escalate_above:
+            return False
+        return self._gain(parsed) > 0
+
+    def _gain(self, parsed: ParsedQuery) -> float:
+        """Expected accuracy gain of escalating; 1 when no gains were fitted (M1 behavior)."""
+        return self.config.vlm_gain.get(parsed.kind, 1.0) if self.config.vlm_gain else 1.0
+
+    def _cost(self, kept: list[ObjectMatch]) -> int:
+        shown = min(len(kept), self.config.max_candidates)
+        return allocation.grid_tiles(shown, self.config.grid_columns)
+
+    def _cutoff(self, kind: str) -> Optional[float]:
+        if self.config.mondrian and kind in self.config.conformal_cutoffs:
+            return self.config.conformal_cutoffs[kind]
+        return self.config.conformal_cutoff
 
     def _now(self) -> float:
         return self.clock.now() if self.clock is not None else self.t_capture
@@ -401,7 +484,7 @@ class SemanticGraph:
             if o.id in wanted and (not gated or similarity >= self.config.sim_min)
         ]
         return sorted(scored, key=lambda pair: -pair[1])
-    
+
     def _conformity(self, ranked: list[ObjectMatch]) -> np.ndarray:
         """Per-candidate value; the set keeps candidates at or below the cutoff."""
         scores = np.array([m.score for m in ranked])

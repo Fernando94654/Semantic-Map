@@ -77,10 +77,22 @@ class SemanticMapConfig:
     aps_temperature: float = 1.0
     # Fitted by SemanticGraph.calibrate; None keeps only the top match.
     conformal_cutoff: Optional[float] = None
+    # Mondrian conformal: one cutoff per command kind (ParsedQuery.kind), fitted on
+    # that kind's calibration commands, so coverage holds within each kind.
+    mondrian: bool = False
+    conformal_cutoffs: dict[str, float] = field(default_factory=dict)
+    # Kinds with fewer calibration commands than this share the pooled cutoff.
+    min_kind_calibration: int = 10
+    # Accuracy the VLM adds over CLIP per command kind, fitted on calibration
+    # (core.allocation.gain_by_kind). A kind with no positive gain is never
+    # escalated; kinds missing from the table, or an empty table, escalate as in M1.
+    vlm_gain: dict[str, float] = field(default_factory=dict)
     # Sets up to this size are answered by CLIP; larger ones go to the VLM.
     escalate_above: int = 1
     # Crops the VLM sees at most, as one 3x3 grid.
     max_candidates: int = 9
+    # Columns of that grid; the cost of a VLM call is its number of cells.
+    grid_columns: int = 3
 
     # How far an object may sit from a surface and still belong to it.
     max_sublocation_distance_m: float = 1.5
