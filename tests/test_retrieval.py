@@ -119,7 +119,8 @@ def test_object_anchor_is_matched_by_name(graph):
 
 def test_anchor_then_target(graph):
     matches = graph.select(ParsedQuery(target="fruit", anchor="counter", relation="on"))
-    assert set(labels(matches)[:2]) == {"orange", "apple"}
+    # Every fruit on the counter, by category too, before anything else on it.
+    assert set(labels(matches)[:4]) == {"orange", "apple", "green_apple", "pear"}
 
 
 def test_parse_extracts_room_in_english(graph, llm):
@@ -131,3 +132,17 @@ def test_parse_extracts_room_in_english(graph, llm):
 def test_resolve_relational_command(graph, llm):
     graph.llm = llm
     assert set(labels(graph.resolve("lo que está junto a la cama"))) == {"banana", "book", "pen"}
+
+
+
+@pytest.mark.parametrize("command", ["bring me a can that is not red", "tráeme una lata que no sea roja"])
+def test_parse_puts_a_negation_in_exclude(graph, llm, command):
+    graph.llm = llm
+    parsed = graph.parse(command)
+    assert parsed.kind == "negation" and "red" in " ".join(parsed.exclude)
+    assert "red" not in parsed.target
+
+
+def test_a_can_that_is_not_red_is_not_the_coke(graph, llm):
+    graph.llm = llm
+    assert "coca_cola" not in labels(graph.resolve("bring me a can that is not red")[:1])

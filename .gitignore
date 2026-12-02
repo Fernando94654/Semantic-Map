@@ -2,7 +2,8 @@
 .venv/
 .pytest_cache/
 data/embeddings.npz
-results/
+# Results are committed for reproducibility; only partial writes are ignored.
+results/*.tmp
 report/*.aux
 report/*.log
 report/*.bbl

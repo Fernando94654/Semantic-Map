@@ -4,7 +4,7 @@ Runs the Hugging Face twin of the Ollama verifier with eager attention, over the
 same numbered grid the cascade sends, for the top-k of every test command. Needs
 the GPU free of Ollama models and a results file for the parses.
 
-    python -m eval.grounding [results/<host>.json]
+        python -m eval.grounding [results/<host>_<parser>.json]
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ MODEL = "Qwen/Qwen2.5-VL-7B-Instruct"
 
 
 def main() -> None:
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / f"{socket.gethostname()}.json"
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / f"{socket.gethostname()}_qwen3-8b.json"
     records = json.loads(path.read_text())["records"]
     parses = {r["text"]: r["parsed"] for r in records if r["experiment"] == "parse" and r["repeat"] == 0}
     tests = {r["text"]: r["right"] for r in records if r["experiment"] == "main" and r["method"] == "B"}

@@ -1,6 +1,6 @@
-"""Tables and figures from a results file.
+"""Tables and figures from a results file, and the check against the pre-registered thresholds.
 
-    python -m eval.report [results/<host>.json]
+    python -m eval.report [results/<host>_<parser>.json]
 """
 
 from __future__ import annotations
@@ -14,42 +14,50 @@ from statistics import median
 
 import matplotlib
 
+from core import allocation
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 # Categorical slots in fixed order, one per method.
-COLORS = {"A": "#2a78d6", "B": "#eb6834", "C": "#1baf7a", "D": "#6250d6"}
-MARKERS = {"A": "s", "B": "^", "C": "D", "D": "o"}
-NAMES = {"A": "A full graph", "B": "B CLIP only", "C": "C VLM always", "D": "D cascade"}
+COLORS = {"A": "#2a78d6", "B": "#eb6834", "C": "#1baf7a", "D": "#6250d6", "M": "#d6336c"}
+MARKERS = {"A": "s", "B": "^", "C": "D", "D": "o", "M": "P"}
+NAMES = {"A": "A full graph", "B": "B CLIP only", "C": "C VLM always", "D": "D cascade (M1)",
+         "M": "M cascade (M3)"}
 INK, MUTED = "#0b0b0b", "#8a8984"
-MAIN_ALPHA, MAIN_SET = 0.1, "aps"
+THRESHOLDS_PATH = ROOT / "eval" / "thresholds.json"
 
 
 def main() -> None:
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / f"{socket.gethostname()}.json"
+    path = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "results" / f"{socket.gethostname()}_qwen3-8b.json"
     data = json.loads(path.read_text())
     records = data["records"]
+    # Judge the run by the thresholds it was run under, recorded in its environment.
+    thresholds = data["environment"].get("thresholds") or json.loads(THRESHOLDS_PATH.read_text())
+    main_alpha = thresholds["operating_point"]["alpha"]
+    main_set = thresholds["operating_point"]["set_method"]
     parses = {(r["repeat"], r["text"]): r for r in records if r["experiment"] == "parse"}
     main_rows = [r for r in records if r["experiment"] == "main"]
     runs = _runs(main_rows)
-    chosen = {m: runs[m, MAIN_ALPHA, MAIN_SET] if m == "D" else runs[m, None, None] for m in "ABCD"}
+    methods = "ABCDM" if runs.get(("M", main_alpha, main_set)) else "ABCD"
+    chosen = {m: runs[m, main_alpha, main_set] if m in "DM" else runs[m, None, None] for m in methods}
     escalation = [r for r in records if r["experiment"] == "escalation" and r["split"] == "test"]
     tuned = Counter(r["escalate_above"] for r in chosen["D"]).most_common(1)[0][0]
 
     lines = [f"# Results ({data['environment']['host']}, commit {data['environment']['commit']})", ""]
     lines += _table(
-        f"Main comparison (test split, D: APS set at alpha {MAIN_ALPHA}, escalate above {tuned})",
+        f"Main comparison (test split, D and M: {main_set} set at alpha {main_alpha}, D escalates above {tuned})",
         ["method", "accuracy", "error", "ask", "coverage", "completeness", "tokens/query",
          "VLM calls/query", "latency p50 (s)", "repeat agreement", "paraphrase agreement"],
-        [[NAMES[m], *_summary(chosen[m], parses)] for m in "ABCD"],
+        [[NAMES[m], *_summary(chosen[m], parses)] for m in methods],
     )
     lines += _table(
         "Accuracy by command type",
         ["method", *sorted({r["type"] for r in main_rows})],
         [[NAMES[m], *[_pct(_accuracy([r for r in chosen[m] if r["type"] == kind]))
                       for kind in sorted({r["type"] for r in main_rows})]]
-         for m in "ABCD"],
+         for m in methods],
     )
     lines += _table(
         "Where the VLM helps: commands with more than one candidate in the set",
@@ -99,16 +107,183 @@ def main() -> None:
     )
     lines += ["Parse agreement across repeats: " + _pct(_parse_agreement(parses)),
               f"select() deterministic: {data['environment']['select_deterministic']}", ""]
+    lines += _parser_tables(parses)
+    if "lang" in main_rows[0]:
+        lines += _table(
+            "Accuracy by language",
+            ["method", "en", "es"],
+            [[NAMES[m], *[_pct(_accuracy([r for r in chosen[m] if r["lang"] == lang])) for lang in ("en", "es")]]
+             for m in methods],
+        )
 
     out = path.parent / "figures"
     out.mkdir(exist_ok=True)
+    if "M" in chosen:
+        test_rows = [r for r in records if r["experiment"] == "escalation_m3" and r["split"] == "test"]
+        budget = _budget_curve(test_rows, chosen["M"])
+        lines += _m3_tables(chosen, methods, budget)
+        _budget_figure(budget, chosen, out / "budget.png")
+    lines += _table(
+        "Pre-registered thresholds (eval/thresholds.json, commit "
+        f"{data['environment'].get('thresholds_commit') or 'not recorded'})",
+        ["threshold", "target", "measured", "met"],
+        _threshold_rows(thresholds, chosen, parses, data["environment"]),
+    )
     _routing_figure(sizes, chosen, parses, tuned, out / "routing.png")
-    _coverage_figure(runs, alphas, out / "coverage.png")
-    _scaling_figure(scaling, runs, parses, out / "tokens_vs_size.png")
+    _coverage_figure(runs, alphas, out / "coverage.png", main_set)
+    _scaling_figure(scaling, chosen["D"], parses, out / "tokens_vs_size.png")
     report = path.with_suffix(".md")
     report.write_text("\n".join(lines))
     print("\n".join(lines))
     print(f"-> {report.relative_to(ROOT)}, {out.relative_to(ROOT)}/")
+
+
+def _parser_tables(parses: dict) -> list[str]:
+    """Parser latency: the LLM call alone, from the command to its JSON, before CLIP."""
+    rows = list(parses.values())
+    groups = [("all", rows)]
+    if rows and "lang" in rows[0]:
+        groups += [(lang, [r for r in rows if r["lang"] == lang]) for lang in ("en", "es")]
+        groups += [(kind, [r for r in rows if r["type"] == kind]) for kind in sorted({r["type"] for r in rows})]
+    return _table(
+        "Parser latency (command to JSON, before CLIP)",
+        ["commands", "n", "p50 (s)", "p90 (s)", "tokens in", "tokens out"],
+        [[name, len(g), _fmt(_quantile([r["seconds"] for r in g], 0.5), 3),
+          _fmt(_quantile([r["seconds"] for r in g], 0.9), 3),
+          _fmt(mean(r["tokens_in"] for r in g)), _fmt(mean(r["tokens_out"] for r in g), 1)]
+         for name, g in groups if g],
+    )
+
+
+def _budget_curve(rows: list[dict], m_rows: list[dict]) -> list[dict]:
+    """Replay the M3 cascade on the test split under shrinking VLM budgets.
+
+    Uses the logged CLIP and VLM picks of every test command (the VLM is
+    deterministic at temperature 0), so no model is called again. The budget
+    is a share of the grid cells the unconstrained cascade would send. The
+    knapsack allocation is compared with first-come-first-served, which
+    escalates commands in arrival order until the budget runs out.
+    """
+    settings = {r["repeat"]: r for r in m_rows}
+    curve = []
+    for share in (0.0, 0.1, 0.25, 0.5, 0.75, 1.0):
+        per_repeat = []
+        for repeat, setting in sorted(settings.items()):
+            batch = [r for r in rows if r["repeat"] == repeat]
+            gains = setting["vlm_gain"]
+            gain = (lambda kind: gains.get(kind, 1.0)) if gains else (lambda kind: 1.0)
+            waiting = [i for i, r in enumerate(batch)
+                       if r["set_size"] > setting["escalate_above"] and gain(r["kind"]) > 0]
+            costs = [batch[i]["cells"] for i in waiting]
+            budget = round(share * sum(costs))
+            best = {waiting[j] for j in allocation.knapsack([gain(batch[i]["kind"]) for i in waiting], costs, budget)}
+            fifo, spent = set(), 0
+            for i, cost in zip(waiting, costs):
+                if spent + cost <= budget:
+                    fifo.add(i)
+                    spent += cost
+
+            def accuracy(escalated: set[int]) -> float:
+                picks = [r["vlm_pick"] if i in escalated else r["clip_pick"] for i, r in enumerate(batch)]
+                return mean(p in r["right"] for p, r in zip(picks, batch))
+
+            per_repeat.append({"cells": budget, "knapsack": accuracy(best), "fifo": accuracy(fifo),
+                               "calls": len(best) / len(batch) if batch else 0.0})
+        curve.append({"share": share, **{k: mean(r[k] for r in per_repeat) for k in per_repeat[0]}}
+                     if per_repeat else {"share": share})
+    return curve
+
+
+def _m3_tables(chosen: dict, methods: str, budget: list[dict]) -> list[str]:
+    first = min(chosen["M"], key=lambda r: r["repeat"])
+    kinds = sorted({r["kind"] for r in chosen["M"]} | set(first["cutoffs"]) | set(first["vlm_gain"]))
+    gains = first["vlm_gain"]
+    lines = _table(
+        f"M3 routing fitted on calibration (repeat {first['repeat']}, escalate sets above {first['escalate_above']})",
+        ["parsed kind", "cutoff", "VLM gain over CLIP", "escalated"],
+        [[kind, _fmt(first["cutoffs"][kind], 3) if kind in first["cutoffs"] else f"pooled {_fmt(first['cutoff'], 3)}",
+          _pct(gains[kind]) if kind in gains else "-",
+          "yes" if not gains or gains.get(kind, 1.0) > 0 else "no"] for kind in kinds],
+    )
+    lines += _table(
+        "Accuracy by parsed kind",
+        ["method", *kinds],
+        [[NAMES[m], *[_pct(_accuracy([r for r in chosen[m] if r.get("kind") == kind])) for kind in kinds]]
+         for m in methods],
+    )
+    lines += _table(
+        "M3 under a VLM budget (test split, replayed from logged picks)",
+        ["budget share", "grid cells", "accuracy, knapsack", "accuracy, first come first served",
+         "VLM calls/query"],
+        [[_pct(b["share"]), _fmt(b.get("cells")), _pct(b.get("knapsack", float("nan"))),
+          _pct(b.get("fifo", float("nan"))), _fmt(b.get("calls"), 2)] for b in budget],
+    )
+    return lines
+
+
+def _threshold_rows(thresholds: dict, chosen: dict, parses: dict, environment: dict) -> list[list]:
+    """One row per pre-registered threshold: target, measured value and whether it holds."""
+    rows = []
+
+    def check(name, target, measured, met):
+        rows.append([name, target, measured, "-" if met is None else ("yes" if met else "NO")])
+
+    if "M" not in chosen:
+        return [["M3 cascade", "-", "not in this results file", "-"]]
+    m, b, d = chosen["M"], chosen["B"], chosen["D"]
+    q, c, r = thresholds["quality"], thresholds["consistency"], thresholds["resources"]
+    gap = 100 * (_accuracy(m) - _accuracy(b))
+    check("accuracy over CLIP only", f">= +{q['accuracy_over_clip_min_points']} points", f"{gap:+.1f} points",
+          gap >= q["accuracy_over_clip_min_points"])
+    check("coverage", f">= {_pct(q['coverage_min'])}", _pct(_coverage(m)), _coverage(m) >= q["coverage_min"])
+    worst = min(((100 * (_accuracy([x for x in m if x["type"] == t]) - _accuracy([x for x in b if x["type"] == t])), t)
+                 for t in sorted({x["type"] for x in m})))
+    check("worst command type against CLIP only", f">= -{q['kind_accuracy_below_clip_max_points']} points",
+          f"{worst[0]:+.1f} points ({worst[1]})", worst[0] >= -q["kind_accuracy_below_clip_max_points"])
+    repeat = _agreement(m, lambda x: x["text"])
+    check("repeat agreement", f">= {_pct(c['repeat_agreement_min'])}", _pct(repeat), repeat >= c["repeat_agreement_min"])
+    paraphrase = _agreement(m, lambda x: (x["repeat"], x["group"]))
+    check("paraphrase agreement", f">= {_pct(c['paraphrase_agreement_min'])}", _pct(paraphrase),
+          paraphrase >= c["paraphrase_agreement_min"])
+    parse = _parse_agreement(parses)
+    check("parse agreement", f">= {_pct(c['parse_agreement_min'])}", _pct(parse), parse >= c["parse_agreement_min"])
+    for key in ("select_deterministic", "allocation_deterministic"):
+        value = environment.get(key)
+        check(key.replace("_", " "), "true", str(value), None if value is None else value is True)
+    calls_m, calls_d = mean(x["vlm_calls"] for x in m), mean(x["vlm_calls"] for x in d)
+    check("VLM calls/query against M1 cascade", f"<= {r['vlm_calls_per_command_max_vs_m1_cascade']:.2f}x",
+          f"{calls_m:.2f} vs {calls_d:.2f}", calls_m <= r["vlm_calls_per_command_max_vs_m1_cascade"] * calls_d)
+    tokens_m, tokens_d = _tokens(m, parses), _tokens(d, parses)
+    check("tokens/query against M1 cascade", f"<= {r['tokens_per_command_max_vs_m1_cascade']:.2f}x",
+          f"{tokens_m:.0f} vs {tokens_d:.0f}", tokens_m <= r["tokens_per_command_max_vs_m1_cascade"] * tokens_d)
+    vram = environment.get("peak_vram_gib")
+    check("peak GPU memory", f"<= {r['peak_vram_gib_max']} GiB", "not measured" if vram is None else f"{vram:.2f} GiB",
+          None if vram is None else vram <= r["peak_vram_gib_max"])
+    return rows
+
+
+def _quantile(values: list[float], q: float) -> float:
+    if not values:
+        return float("nan")
+    ordered = sorted(values)
+    return ordered[min(len(ordered) - 1, int(q * len(ordered)))]
+
+
+def _budget_figure(curve: list[dict], chosen: dict, path: Path) -> None:
+    figure, axes = _axes("Accuracy under a VLM budget (M3)", "share of the unconstrained VLM work",
+                         "accuracy (test split)")
+    shares = [100 * b["share"] for b in curve]
+    axes.plot(shares, [b["knapsack"] for b in curve], color=COLORS["M"], linewidth=2, marker="P", markersize=6,
+              markeredgecolor="white", label="knapsack (M3)")
+    axes.plot(shares, [b["fifo"] for b in curve], color=MUTED, linewidth=1.5, marker="o", markersize=4,
+              linestyle="--", label="first come, first served")
+    for m in ("B", "C"):
+        axes.axhline(_accuracy(chosen[m]), color=COLORS[m], linewidth=1, linestyle=":")
+        axes.annotate(NAMES[m], (shares[0], _accuracy(chosen[m])), xytext=(2, 3), textcoords="offset points",
+                      fontsize=7, color=COLORS[m])
+    axes.legend(fontsize=7, frameon=False, loc="lower right")
+    figure.tight_layout()
+    figure.savefig(path)
 
 
 def mean(values) -> float:
@@ -264,13 +439,13 @@ def _routing_figure(curve, chosen, parses, tuned, path: Path) -> None:
     figure.savefig(path)
 
 
-def _coverage_figure(runs, alphas, path: Path) -> None:
+def _coverage_figure(runs, alphas, path: Path, main_set: str) -> None:
     figure, axes = _axes("Conformal coverage on the test split", "target 1 − α", "empirical coverage")
     targets = [1 - a for a in alphas]
     axes.plot(targets, targets, color=MUTED, linewidth=1, linestyle="--")
     axes.annotate("guarantee", (targets[-1], targets[-1]), xytext=(4, -10), textcoords="offset points",
                   fontsize=7, color=MUTED)
-    covered = [_coverage(runs["D", a, MAIN_SET]) for a in alphas]
+    covered = [_coverage(runs["D", a, main_set]) for a in alphas]
     axes.plot(targets, covered, color=COLORS["D"], linewidth=2, marker="o", markersize=6,
               markeredgecolor="white")
     axes.annotate(NAMES["D"], (targets[0], covered[0]), xytext=(6, 4), textcoords="offset points",
@@ -279,14 +454,14 @@ def _coverage_figure(runs, alphas, path: Path) -> None:
     figure.savefig(path)
 
 
-def _scaling_figure(scaling, runs, parses, path: Path) -> None:
+def _scaling_figure(scaling, cascade_rows, parses, path: Path) -> None:
     figure, axes = _axes("Prompt size against graph size", "objects in the graph", "model tokens per command")
     sizes = [s for s in sorted(scaling) if _mean(scaling[s], "full_graph_tokens") is not None]
     full = [_mean(scaling[s], "full_graph_tokens") for s in sizes]
     axes.plot(sizes, full, color=COLORS["A"], linewidth=2, marker="s", markersize=6, markeredgecolor="white")
     axes.annotate(NAMES["A"], (sizes[-1], full[-1]), xytext=(-60, 6), textcoords="offset points",
                   fontsize=7, color=INK)
-    cascade = _tokens(runs["D", MAIN_ALPHA, MAIN_SET], parses)
+    cascade = _tokens(cascade_rows, parses)
     every = sorted(scaling)
     axes.plot(every, [cascade] * len(every), color=COLORS["D"], linewidth=2, marker="o", markersize=6,
               markeredgecolor="white")

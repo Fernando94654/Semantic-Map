@@ -1,10 +1,14 @@
+from pathlib import Path
+
 import pytest
 
 from adapters.clock import ManualClock
 from adapters.files import load_snapshot
 from core.config import SemanticMapConfig
 from core.graph import SemanticGraph
-from main import MOCK_SNAPSHOT
+
+# The mock snapshot, located directly so offline tests never import CLIP or torch through main.py.
+MOCK_SNAPSHOT = Path(__file__).resolve().parent.parent / "data" / "mock_snapshot.json"
 
 
 @pytest.fixture

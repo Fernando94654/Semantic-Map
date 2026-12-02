@@ -133,3 +133,16 @@ def test_calibrate_covers_the_calibration_commands(graph):
     knife = next(o.id for o in graph.objects.values() if o.label == "knife")
     graph.calibrate([("coca_cola", {"obj_001"}), ("cutlery", {knife})] * 10)
     assert len(graph.candidates(graph.parse("cutlery"))) == 3
+
+
+def test_a_broad_word_reaches_objects_of_that_category():
+    from core.config import SemanticMapConfig
+    from core.graph import SemanticGraph
+    from core.types import ParsedQuery
+    from tests.fakes import BagOfWordsEncoder, toy_snapshot
+
+    snapshot = toy_snapshot(["red_can", "black_mug", "banana"])
+    snapshot.objects["obj_003"].category = "fruit"  # neither its image nor its label says "fruit"
+    graph = SemanticGraph.from_snapshot(snapshot, config=SemanticMapConfig(), encoder=BagOfWordsEncoder())
+    ranked = graph.select(ParsedQuery(target="fruit"), gated=False)
+    assert ranked[0].obj.label == "banana"

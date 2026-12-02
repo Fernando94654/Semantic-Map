@@ -127,12 +127,33 @@ class ObjectInstance:
 
 @dataclass
 class ParsedQuery:
-    """A command split into what is wanted and where to look for it."""
+    """A command split into what is wanted, what is not wanted, and where to look."""
 
     target: str = ""
     anchor: str = ""
     relation: str = ""
     room: str = ""
+    # Descriptions the wanted object must not match: "a can that is not red" -> ["red can"].
+    exclude: list[str] = field(default_factory=list)
+
+    @property
+    def kind(self) -> str:
+        """The command kind as the parse reveals it, used to calibrate and route per kind.
+
+        Read from the parse, never from a label, so it is available at run time:
+        an exclusion makes it "negation", an anchor "spatial", a room "room", and
+        anything else (attributes or abstract descriptions) is "object".
+        """
+        if self.exclude:
+            return "negation"
+        if self.anchor:
+            return "spatial"
+        if self.room:
+            return "room"
+        return "object"
+
+
+COMMAND_KINDS = ("object", "room", "spatial", "negation")
 
 
 @dataclass

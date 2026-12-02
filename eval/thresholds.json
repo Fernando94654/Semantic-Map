@@ -1,0 +1,30 @@
+{
+  "_comment": "Pre-registered M3 objective and thresholds. Commit this file BEFORE running the final benchmark; eval/report.py checks every result against it. Baselines (CLIP only, M1 cascade) are measured in the same run, never copied from M1.",
+  "objective": "Minimize VLM calls per command (and with them model tokens and latency) while every quality and consistency threshold below holds.",
+  "operating_point": {
+    "alpha": 0.1,
+    "set_method": "aps",
+    "mondrian": true
+  },
+  "quality": {
+    "accuracy_over_clip_min_points": 3.0,
+    "coverage_min": 0.90,
+    "kind_accuracy_below_clip_max_points": 5.0
+  },
+  "consistency": {
+    "repeat_agreement_min": 0.95,
+    "paraphrase_agreement_min": 0.85,
+    "parse_agreement_min": 0.95,
+    "select_deterministic": true,
+    "allocation_deterministic": true
+  },
+  "resources": {
+    "vlm_calls_per_command_max_vs_m1_cascade": 1.0,
+    "tokens_per_command_max_vs_m1_cascade": 1.0,
+    "peak_vram_gib_max": 7.0
+  },
+  "parser_swap": {
+    "_comment": "A smaller parser replaces the default one only if it loses at most this much accuracy end to end, in total and on every command type.",
+    "accuracy_drop_max_points": 2.0
+  }
+}
