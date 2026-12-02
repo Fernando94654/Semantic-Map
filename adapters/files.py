@@ -15,7 +15,7 @@ EMBEDDINGS_NAME = "embeddings.npz"
 IMAGES_NAME = "images"
 
 
-def load_snapshot(path: str | Path, config: SemanticMapConfig) -> Snapshot:
+def load_snapshot(path: str | Path, config: SemanticMapConfig, *, with_embeddings: bool = True) -> Snapshot:
     """Read a snapshot, with the crops and image embeddings beside it when they exist."""
     path = Path(path)
     with open(path) as file:
@@ -24,7 +24,7 @@ def load_snapshot(path: str | Path, config: SemanticMapConfig) -> Snapshot:
         crop = path.parent / IMAGES_NAME / f"{obj.id}.jpg"
         obj.crop = str(crop) if crop.exists() else ""
     embeddings = path.parent / EMBEDDINGS_NAME
-    if embeddings.exists():
+    if with_embeddings and embeddings.exists():
         with np.load(embeddings) as vectors:
             for object_id in vectors.files:
                 if object_id in snapshot.objects:

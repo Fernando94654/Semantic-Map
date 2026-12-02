@@ -31,9 +31,9 @@ def knapsack(gains: Sequence[float], costs: Sequence[int], budget: int) -> list[
     """Indices that maximize the total gain with total cost <= budget. Exact.
 
     Dynamic programming over the integer budget: O(n * budget) time and
-    O(n * budget) bits for the choice table. Items with no positive gain are
-    never taken. On equal totals the item is not taken, so the answer is
-    deterministic and never spends more than it must.
+    O(n * budget) Boolean entries for the choice table. Items with no positive
+    gain are never taken. On equal totals the current item is skipped, giving
+    a deterministic answer for the same item order.
     """
     if budget < 0:
         raise ValueError("budget must be non-negative")

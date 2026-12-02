@@ -16,6 +16,14 @@ segmentation here. The contribution is the object layer on a fixed skeleton.
 Standalone library, developed offline against a loaded snapshot, meant to be
 wrapped as a ROS 2 node later without touching the core.
 
+## M4 research question
+
+Can the robot keep model-token demand bounded as inventory grows while
+preserving coverage and improving accuracy over CLIP alone? Our hypothesis is
+that geometry and calibrated ambiguity can keep most of the map outside the
+model context, and that a shared verification budget is better spent on
+commands whose kind benefited from the verifier during calibration.
+
 ## Architecture
 
 ```
@@ -30,6 +38,8 @@ ROS, torch, a database or a file.
   `Observation`, `ObjectInstance`, `Snapshot`.
 - `config.py` — thresholds, plus the name→type and category→placement tables.
 - `graph.py` — `SemanticGraph`, the whole logic.
+- `conformal.py` and `allocation.py` implement candidate-set calibration and
+  exact 0/1 knapsack over verifier grid cells.
 
 Three layers. **Rooms** (polygons) and **surfaces** (furniture poses) are read
 once from the map and never change. **Objects** are the only layer built online.
@@ -75,18 +85,53 @@ docker exec semantic-map-ollama ollama pull qwen2.5vl:7b
 
 Tests that need CLIP or Ollama skip themselves when either is missing.
 
-## Evaluate
+## Reproduce M4
 
-`SemanticGraph.answer` is the cascade: CLIP ranks, a conformal cutoff calibrated
-on `data/queries.json` keeps a candidate set, and the VLM only breaks ties among
-up to `max_candidates` crops. `eval/` compares it with the full graph in the
-prompt, CLIP alone and the VLM always.
+`SemanticGraph.answer_batch` plans the whole batch, ranks filtered objects with
+CLIP, and keeps a conformal set using a cutoff fitted for the parsed command
+kind. The verifier sees at most nine crops per escalation. The budgeted path
+uses dynamic programming to maximize the sum of estimated accuracy gains
+within the grid-cell cap. Model context grows with the full-graph baseline's
+inventory, while the cascade's parser sees room names and the command, and
+its verifier sees a bounded crop grid. Local scoring still scans the object
+inventory.
+
+On the NVIDIA benchmark host, use Python 3.12, a dedicated Ollama server with
+`OLLAMA_MAX_LOADED_MODELS=1`, and both model tags from the setup above. Keep
+other GPU workloads stopped while measuring memory. Set the Ollama host PID
+to the server process. For the Docker setup above, get it with `docker inspect`.
 
 ```bash
-.venv/bin/python -m eval.run         # results/<host>.json, about 30 min
-.venv/bin/python -m eval.report      # tables in results/<host>.md, plots in results/figures/
-.venv/bin/python -m eval.grounding   # offline attention check; stop the Ollama models first
+OLLAMA_SERVER_PID=$(docker inspect --format '{{.State.Pid}}' semantic-map-ollama)
+.venv/bin/python -m eval.m4 run --ollama-pid "$OLLAMA_SERVER_PID" --smoke --output results/m4-smoke
+.venv/bin/python -m eval.m4 run --ollama-pid "$OLLAMA_SERVER_PID" --output results/m4
+.venv/bin/python -m eval.m4 report results/m4
+.venv/bin/python main.py --profile results/m4/profiles/60.json --budget-cells 9 \
+  "bring me the red can" "tráeme la taza blanca"
 ```
+
+The default run evaluates the same 114 held-out English and Spanish commands
+on 60, 180, and 360 objects across five repeats. It compares full-graph
+prompting, KD-tree plus lexical retrieval, CLIP alone, the pooled cascade,
+and the final cascade with and without a shared budget. Repeating the command
+with the same output directory resumes completed blocks when their run
+fingerprints match. The report is rebuilt from the saved manifest and blocks.
+
+The model-free spatial comparison also runs on CPU. Install
+`numpy scipy matplotlib requests pillow psutil pytest` for this experiment
+and the offline tests.
+
+```bash
+.venv/bin/python -m pytest
+.venv/bin/python -m eval.m4_spatial --output results/m4-offline
+```
+
+With CLIP installed, `.venv/bin/python -m eval.m4_frozen` also checks planner
+determinism with real CLIP embeddings and fixed reference parses on CPU.
+
+See the [M4 protocol and current evidence](docs/M4.md) and the
+[measured spatial table and plot](results/m4-offline/spatial.md).
+`eval.run`, `eval.report` and `eval.grounding` reproduce the earlier experiments.
 
 ## Why
 

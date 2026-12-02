@@ -8,3 +8,4 @@ matplotlib
 transformers>=4.57
 accelerate
 bitsandbytes
+psutil
