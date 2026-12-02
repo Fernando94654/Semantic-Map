@@ -1,0 +1,481 @@
+{
+ "host_cpu": "Apple M4",
+ "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+ "python": "3.14.7",
+ "torch": "2.15.0",
+ "threads": 4,
+ "clip": "ViT-B/32",
+ "weights_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+ "input_sha256": {
+  "queries.json": "57d6eb83a7fae3b3b219ecd0ebafcd9487ce4034b306a9353ad984291ffaf5c7",
+  "m4_references.json": "d82b7225fadf04a814f2128ee9f909d46ff39aa9a84dae5c0ad22d908c6542c2"
+ },
+ "calibration_queries": 118,
+ "test_queries": 114,
+ "records": [
+  {
+   "size": 60,
+   "workload": "392c1680f80208c2fb51af82858f7a6a7a2d27e036c166ab1e922fe066218f62",
+   "config": {
+    "confidence_min": 0.4,
+    "merge_dist_m": 0.25,
+    "merge_sim_min": 0.8,
+    "stale_after_s": 120.0,
+    "query_template": "a photo of a {}",
+    "top_k": 5,
+    "sim_min": 0.24,
+    "name_weight": 0.5,
+    "alpha": 0.1,
+    "set_method": "aps",
+    "aps_temperature": 1.0,
+    "conformal_cutoff": 0.09532456431080102,
+    "mondrian": true,
+    "conformal_cutoffs": {
+     "object": 0.09532456431080102,
+     "room": 0.0,
+     "spatial": 0.0
+    },
+    "min_kind_calibration": 10,
+    "vlm_gain": {},
+    "escalate_above": 1,
+    "max_candidates": 9,
+    "grid_columns": 3,
+    "max_sublocation_distance_m": 1.5,
+    "near_m": 1.0,
+    "type_by_name": {
+     "table": "surface",
+     "desk": "surface",
+     "counter": "surface",
+     "bar": "surface",
+     "shelf": "shelf",
+     "cabinet": "shelf",
+     "tv_stand": "shelf",
+     "bed": "low_surface",
+     "sofa": "low_surface",
+     "side_table": "low_surface",
+     "coffee_table": "low_surface",
+     "refrigerator": "appliance",
+     "dishwasher": "appliance",
+     "microwave": "appliance",
+     "washing_machine": "appliance",
+     "sink": "appliance",
+     "trash": "floor",
+     "laundry_basket": "floor"
+    },
+    "height_by_type": {
+     "surface": 0.75,
+     "shelf": 1.1,
+     "low_surface": 0.45,
+     "appliance": 0.9,
+     "floor": 0.2
+    },
+    "default_type": "surface",
+    "category_to_furniture": {
+     "drink": [
+      "kitchen",
+      "refrigerator"
+     ],
+     "food": [
+      "kitchen",
+      "cabinet"
+     ],
+     "fruit": [
+      "kitchen",
+      "counter"
+     ],
+     "snack": [
+      "living_room",
+      "coffee_table"
+     ],
+     "dish": [
+      "kitchen",
+      "dishwasher"
+     ],
+     "cutlery": [
+      "kitchen",
+      "dishwasher"
+     ],
+     "cleaning_supply": [
+      "kitchen",
+      "cabinet"
+     ]
+    }
+   },
+   "runs": [
+    {
+     "seconds": 0.02408833299705293,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "df8a354b5dcec3132b3811c0fa6b2584ab0b2000cdd411598265b1150f89bf8b",
+      "candidates": "b40d5633f7996d14ce86b389f51e8b851f75c34e6cb03343d22f88abf3e4303e",
+      "crops": "a4dda634e10634920f68c93e4fb972c3fad2e161ca2f9b01172b3bb828b471a0",
+      "schedule": "fc5b4867d88c54a640681c9baf9bd33c18f674f2061e0c6eb38bd76fa2a8c7ce",
+      "classical": "cbfd636ba2276d188fe85c16c07e864da481da9e1234f0e2524f3c575fdca6bf"
+     }
+    },
+    {
+     "seconds": 0.024173249999876134,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "df8a354b5dcec3132b3811c0fa6b2584ab0b2000cdd411598265b1150f89bf8b",
+      "candidates": "b40d5633f7996d14ce86b389f51e8b851f75c34e6cb03343d22f88abf3e4303e",
+      "crops": "a4dda634e10634920f68c93e4fb972c3fad2e161ca2f9b01172b3bb828b471a0",
+      "schedule": "fc5b4867d88c54a640681c9baf9bd33c18f674f2061e0c6eb38bd76fa2a8c7ce",
+      "classical": "cbfd636ba2276d188fe85c16c07e864da481da9e1234f0e2524f3c575fdca6bf"
+     }
+    },
+    {
+     "seconds": 0.023250624995853286,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "df8a354b5dcec3132b3811c0fa6b2584ab0b2000cdd411598265b1150f89bf8b",
+      "candidates": "b40d5633f7996d14ce86b389f51e8b851f75c34e6cb03343d22f88abf3e4303e",
+      "crops": "a4dda634e10634920f68c93e4fb972c3fad2e161ca2f9b01172b3bb828b471a0",
+      "schedule": "fc5b4867d88c54a640681c9baf9bd33c18f674f2061e0c6eb38bd76fa2a8c7ce",
+      "classical": "cbfd636ba2276d188fe85c16c07e864da481da9e1234f0e2524f3c575fdca6bf"
+     }
+    },
+    {
+     "seconds": 0.022885582999151666,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "df8a354b5dcec3132b3811c0fa6b2584ab0b2000cdd411598265b1150f89bf8b",
+      "candidates": "b40d5633f7996d14ce86b389f51e8b851f75c34e6cb03343d22f88abf3e4303e",
+      "crops": "a4dda634e10634920f68c93e4fb972c3fad2e161ca2f9b01172b3bb828b471a0",
+      "schedule": "fc5b4867d88c54a640681c9baf9bd33c18f674f2061e0c6eb38bd76fa2a8c7ce",
+      "classical": "cbfd636ba2276d188fe85c16c07e864da481da9e1234f0e2524f3c575fdca6bf"
+     }
+    },
+    {
+     "seconds": 0.02291837500524707,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "df8a354b5dcec3132b3811c0fa6b2584ab0b2000cdd411598265b1150f89bf8b",
+      "candidates": "b40d5633f7996d14ce86b389f51e8b851f75c34e6cb03343d22f88abf3e4303e",
+      "crops": "a4dda634e10634920f68c93e4fb972c3fad2e161ca2f9b01172b3bb828b471a0",
+      "schedule": "fc5b4867d88c54a640681c9baf9bd33c18f674f2061e0c6eb38bd76fa2a8c7ce",
+      "classical": "cbfd636ba2276d188fe85c16c07e864da481da9e1234f0e2524f3c575fdca6bf"
+     }
+    }
+   ],
+   "same": {
+    "anchor": true,
+    "ranked": true,
+    "candidates": true,
+    "crops": true,
+    "schedule": true,
+    "classical": true
+   }
+  },
+  {
+   "size": 180,
+   "workload": "da79a400e2c820aa716c5f054a2514963896c8a8f4ccd1417593fa82b7b5028b",
+   "config": {
+    "confidence_min": 0.4,
+    "merge_dist_m": 0.25,
+    "merge_sim_min": 0.8,
+    "stale_after_s": 120.0,
+    "query_template": "a photo of a {}",
+    "top_k": 5,
+    "sim_min": 0.24,
+    "name_weight": 0.5,
+    "alpha": 0.1,
+    "set_method": "aps",
+    "aps_temperature": 1.0,
+    "conformal_cutoff": 0.10306221513977669,
+    "mondrian": true,
+    "conformal_cutoffs": {
+     "object": 0.10306221513977669,
+     "room": 0.0,
+     "spatial": 0.0
+    },
+    "min_kind_calibration": 10,
+    "vlm_gain": {},
+    "escalate_above": 1,
+    "max_candidates": 9,
+    "grid_columns": 3,
+    "max_sublocation_distance_m": 1.5,
+    "near_m": 1.0,
+    "type_by_name": {
+     "table": "surface",
+     "desk": "surface",
+     "counter": "surface",
+     "bar": "surface",
+     "shelf": "shelf",
+     "cabinet": "shelf",
+     "tv_stand": "shelf",
+     "bed": "low_surface",
+     "sofa": "low_surface",
+     "side_table": "low_surface",
+     "coffee_table": "low_surface",
+     "refrigerator": "appliance",
+     "dishwasher": "appliance",
+     "microwave": "appliance",
+     "washing_machine": "appliance",
+     "sink": "appliance",
+     "trash": "floor",
+     "laundry_basket": "floor"
+    },
+    "height_by_type": {
+     "surface": 0.75,
+     "shelf": 1.1,
+     "low_surface": 0.45,
+     "appliance": 0.9,
+     "floor": 0.2
+    },
+    "default_type": "surface",
+    "category_to_furniture": {
+     "drink": [
+      "kitchen",
+      "refrigerator"
+     ],
+     "food": [
+      "kitchen",
+      "cabinet"
+     ],
+     "fruit": [
+      "kitchen",
+      "counter"
+     ],
+     "snack": [
+      "living_room",
+      "coffee_table"
+     ],
+     "dish": [
+      "kitchen",
+      "dishwasher"
+     ],
+     "cutlery": [
+      "kitchen",
+      "dishwasher"
+     ],
+     "cleaning_supply": [
+      "kitchen",
+      "cabinet"
+     ]
+    }
+   },
+   "runs": [
+    {
+     "seconds": 0.06397220900544198,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "f0ff7b4b23c50223dc17bd579ff946b2252fa29f84b947499b7443a061be0bbb",
+      "candidates": "eb81a2ba401b44fe369dfc7cca7be64715f4479db8cfcd6604b7b86895904ded",
+      "crops": "826aacda2efab1bc368b9dd4a929430968bedaa472708e05b135ccb40d2aa2e9",
+      "schedule": "4de38569d26310793a0793cf469a89059bb6a60fbe4a6c71ad7b8fe38109fd30",
+      "classical": "0aea61cf213d036e732663ad712445166c322868bd340b4973401720fbe571b1"
+     }
+    },
+    {
+     "seconds": 0.06398354200064205,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "f0ff7b4b23c50223dc17bd579ff946b2252fa29f84b947499b7443a061be0bbb",
+      "candidates": "eb81a2ba401b44fe369dfc7cca7be64715f4479db8cfcd6604b7b86895904ded",
+      "crops": "826aacda2efab1bc368b9dd4a929430968bedaa472708e05b135ccb40d2aa2e9",
+      "schedule": "4de38569d26310793a0793cf469a89059bb6a60fbe4a6c71ad7b8fe38109fd30",
+      "classical": "0aea61cf213d036e732663ad712445166c322868bd340b4973401720fbe571b1"
+     }
+    },
+    {
+     "seconds": 0.06388129200058756,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "f0ff7b4b23c50223dc17bd579ff946b2252fa29f84b947499b7443a061be0bbb",
+      "candidates": "eb81a2ba401b44fe369dfc7cca7be64715f4479db8cfcd6604b7b86895904ded",
+      "crops": "826aacda2efab1bc368b9dd4a929430968bedaa472708e05b135ccb40d2aa2e9",
+      "schedule": "4de38569d26310793a0793cf469a89059bb6a60fbe4a6c71ad7b8fe38109fd30",
+      "classical": "0aea61cf213d036e732663ad712445166c322868bd340b4973401720fbe571b1"
+     }
+    },
+    {
+     "seconds": 0.06393224999919767,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "f0ff7b4b23c50223dc17bd579ff946b2252fa29f84b947499b7443a061be0bbb",
+      "candidates": "eb81a2ba401b44fe369dfc7cca7be64715f4479db8cfcd6604b7b86895904ded",
+      "crops": "826aacda2efab1bc368b9dd4a929430968bedaa472708e05b135ccb40d2aa2e9",
+      "schedule": "4de38569d26310793a0793cf469a89059bb6a60fbe4a6c71ad7b8fe38109fd30",
+      "classical": "0aea61cf213d036e732663ad712445166c322868bd340b4973401720fbe571b1"
+     }
+    },
+    {
+     "seconds": 0.06457287499506492,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "f0ff7b4b23c50223dc17bd579ff946b2252fa29f84b947499b7443a061be0bbb",
+      "candidates": "eb81a2ba401b44fe369dfc7cca7be64715f4479db8cfcd6604b7b86895904ded",
+      "crops": "826aacda2efab1bc368b9dd4a929430968bedaa472708e05b135ccb40d2aa2e9",
+      "schedule": "4de38569d26310793a0793cf469a89059bb6a60fbe4a6c71ad7b8fe38109fd30",
+      "classical": "0aea61cf213d036e732663ad712445166c322868bd340b4973401720fbe571b1"
+     }
+    }
+   ],
+   "same": {
+    "anchor": true,
+    "ranked": true,
+    "candidates": true,
+    "crops": true,
+    "schedule": true,
+    "classical": true
+   }
+  },
+  {
+   "size": 360,
+   "workload": "2d55a497c3a93c94d4f25a90e00a39a922484fbb0ae329314cb3742ef0cde1d6",
+   "config": {
+    "confidence_min": 0.4,
+    "merge_dist_m": 0.25,
+    "merge_sim_min": 0.8,
+    "stale_after_s": 120.0,
+    "query_template": "a photo of a {}",
+    "top_k": 5,
+    "sim_min": 0.24,
+    "name_weight": 0.5,
+    "alpha": 0.1,
+    "set_method": "aps",
+    "aps_temperature": 1.0,
+    "conformal_cutoff": 0.10148348665488359,
+    "mondrian": true,
+    "conformal_cutoffs": {
+     "object": 0.10148348665488359,
+     "room": 0.0,
+     "spatial": 0.0
+    },
+    "min_kind_calibration": 10,
+    "vlm_gain": {},
+    "escalate_above": 1,
+    "max_candidates": 9,
+    "grid_columns": 3,
+    "max_sublocation_distance_m": 1.5,
+    "near_m": 1.0,
+    "type_by_name": {
+     "table": "surface",
+     "desk": "surface",
+     "counter": "surface",
+     "bar": "surface",
+     "shelf": "shelf",
+     "cabinet": "shelf",
+     "tv_stand": "shelf",
+     "bed": "low_surface",
+     "sofa": "low_surface",
+     "side_table": "low_surface",
+     "coffee_table": "low_surface",
+     "refrigerator": "appliance",
+     "dishwasher": "appliance",
+     "microwave": "appliance",
+     "washing_machine": "appliance",
+     "sink": "appliance",
+     "trash": "floor",
+     "laundry_basket": "floor"
+    },
+    "height_by_type": {
+     "surface": 0.75,
+     "shelf": 1.1,
+     "low_surface": 0.45,
+     "appliance": 0.9,
+     "floor": 0.2
+    },
+    "default_type": "surface",
+    "category_to_furniture": {
+     "drink": [
+      "kitchen",
+      "refrigerator"
+     ],
+     "food": [
+      "kitchen",
+      "cabinet"
+     ],
+     "fruit": [
+      "kitchen",
+      "counter"
+     ],
+     "snack": [
+      "living_room",
+      "coffee_table"
+     ],
+     "dish": [
+      "kitchen",
+      "dishwasher"
+     ],
+     "cutlery": [
+      "kitchen",
+      "dishwasher"
+     ],
+     "cleaning_supply": [
+      "kitchen",
+      "cabinet"
+     ]
+    }
+   },
+   "runs": [
+    {
+     "seconds": 0.12186229099461343,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "5a8a10ccea844adad8b0fa931b3db2308374daa6a8c8e6885ae5b8d826556bcc",
+      "candidates": "0142b0ae23882cba1e5eb3723af566386f5d72df2452f006f2edbd04139d9624",
+      "crops": "a3385271a72ee3322934489e0f3057c858b4ab62a545c4a8360b586907cdc882",
+      "schedule": "e89096ca90fb4a6f43cfb23a027d6f3e5d4d3904d7a9404411cc02d95a7e011b",
+      "classical": "cd43c87f7f66fee4d39979951f33cd323d43b4a2e3c14b910c784a66e9bcefa3"
+     }
+    },
+    {
+     "seconds": 0.12158679200365441,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "5a8a10ccea844adad8b0fa931b3db2308374daa6a8c8e6885ae5b8d826556bcc",
+      "candidates": "0142b0ae23882cba1e5eb3723af566386f5d72df2452f006f2edbd04139d9624",
+      "crops": "a3385271a72ee3322934489e0f3057c858b4ab62a545c4a8360b586907cdc882",
+      "schedule": "e89096ca90fb4a6f43cfb23a027d6f3e5d4d3904d7a9404411cc02d95a7e011b",
+      "classical": "cd43c87f7f66fee4d39979951f33cd323d43b4a2e3c14b910c784a66e9bcefa3"
+     }
+    },
+    {
+     "seconds": 0.1218747919992893,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "5a8a10ccea844adad8b0fa931b3db2308374daa6a8c8e6885ae5b8d826556bcc",
+      "candidates": "0142b0ae23882cba1e5eb3723af566386f5d72df2452f006f2edbd04139d9624",
+      "crops": "a3385271a72ee3322934489e0f3057c858b4ab62a545c4a8360b586907cdc882",
+      "schedule": "e89096ca90fb4a6f43cfb23a027d6f3e5d4d3904d7a9404411cc02d95a7e011b",
+      "classical": "cd43c87f7f66fee4d39979951f33cd323d43b4a2e3c14b910c784a66e9bcefa3"
+     }
+    },
+    {
+     "seconds": 0.12260604099719785,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "5a8a10ccea844adad8b0fa931b3db2308374daa6a8c8e6885ae5b8d826556bcc",
+      "candidates": "0142b0ae23882cba1e5eb3723af566386f5d72df2452f006f2edbd04139d9624",
+      "crops": "a3385271a72ee3322934489e0f3057c858b4ab62a545c4a8360b586907cdc882",
+      "schedule": "e89096ca90fb4a6f43cfb23a027d6f3e5d4d3904d7a9404411cc02d95a7e011b",
+      "classical": "cd43c87f7f66fee4d39979951f33cd323d43b4a2e3c14b910c784a66e9bcefa3"
+     }
+    },
+    {
+     "seconds": 0.12326124999526655,
+     "hashes": {
+      "anchor": "96e01c4cdedebecd5e9f746bcd3a4f44689533e3b4cfc25fcd8329464c53cad9",
+      "ranked": "5a8a10ccea844adad8b0fa931b3db2308374daa6a8c8e6885ae5b8d826556bcc",
+      "candidates": "0142b0ae23882cba1e5eb3723af566386f5d72df2452f006f2edbd04139d9624",
+      "crops": "a3385271a72ee3322934489e0f3057c858b4ab62a545c4a8360b586907cdc882",
+      "schedule": "e89096ca90fb4a6f43cfb23a027d6f3e5d4d3904d7a9404411cc02d95a7e011b",
+      "classical": "cd43c87f7f66fee4d39979951f33cd323d43b4a2e3c14b910c784a66e9bcefa3"
+     }
+    }
+   ],
+   "same": {
+    "anchor": true,
+    "ranked": true,
+    "candidates": true,
+    "crops": true,
+    "schedule": true,
+    "classical": true
+   }
+  }
+ ],
+ "input_tokens": 0,
+ "output_tokens": 0
+}

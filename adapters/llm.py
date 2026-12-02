@@ -30,12 +30,15 @@ class OllamaLLM:
         temperature: float = 0.0,
         seed: int = 0,
         context: int = 8192,
+        max_output: int | None = None,
     ) -> None:
         self.model = model
         self.base_url = base_url
         self.temperature = temperature
         self.seed = seed
         self.context = context
+        self.max_output = max_output
+        self.last_done_reason: str | None = None
         # One entry per call, with the USAGE_KEYS.
         self.usage: list[dict[str, int]] = []
 
@@ -54,6 +57,8 @@ class OllamaLLM:
             "stream": False,
             "options": {"temperature": self.temperature, "seed": self.seed, "num_ctx": self.context},
         }
+        if self.max_output is not None:
+            request["options"]["num_predict"] = self.max_output
         # A crashed runner answers 500 or drops the connection; Ollama restarts it.
         for attempt in range(RETRIES):
             try:
@@ -68,6 +73,7 @@ class OllamaLLM:
             time.sleep(RETRY_WAIT_S)
         response.raise_for_status()
         body = response.json()
+        self.last_done_reason = body.get("done_reason")
         self.usage.append({k: body.get(k, 0) for k in USAGE_KEYS})
         return json.loads(body["message"]["content"])
 

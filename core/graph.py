@@ -8,7 +8,7 @@ serializes access with a single mutually-exclusive callback group.
 from __future__ import annotations
 
 import math
-from dataclasses import astuple
+from dataclasses import astuple, dataclass
 from typing import Any, Optional
 
 import numpy as np
@@ -24,6 +24,7 @@ from core.types import (
     ObjectMatch,
     ParsedQuery,
     PointLocation,
+    QueryDecision,
     Room,
     Snapshot,
     StaleSurface,
@@ -63,6 +64,15 @@ PARSE_SCHEMA = {
 VERIFY_PROMPT = """The image is a grid of {n} photos, each with its number in a yellow box at its top-left corner.
 A person tells a robot: "{text}".
 Answer the number of the photo that best matches the object the person wants, or "" if none could match."""
+
+
+@dataclass
+class _Plan:
+    parsed: ParsedQuery
+    anchor: str
+    ranked: list[ObjectMatch]
+    kept: list[ObjectMatch]
+    final: Optional[Answer] = None
 
 
 class SemanticGraph:
@@ -220,7 +230,7 @@ class SemanticGraph:
             return ParsedQuery(target=text)
         if text in self.parse_cache:
             return self.parse_cache[text]
-        rooms = [r.name for r in self.rooms.values() if r.polygon]
+        rooms = sorted(r.name for r in self.rooms.values() if r.polygon)
         answer = self.llm.complete_json(PARSE_PROMPT.format(rooms=rooms, text=text), PARSE_SCHEMA)
         parsed = ParsedQuery(
             **{k: answer.get(k, "") for k in PARSE_SCHEMA["properties"] if k != "exclude"},
@@ -241,7 +251,13 @@ class SemanticGraph:
         an exclusion are dropped before ranking. Ungated, no target match is
         dropped for a low image similarity.
         """
+        return self._select(parsed, k, gated)[0]
+
+    def _select(
+        self, parsed: ParsedQuery, k: Optional[int], gated: bool
+    ) -> tuple[list[ObjectMatch], str]:
         excluded = self._excluded(parsed)
+        anchor_id = ""
         objects = [
             o for o in self.objects.values()
             if parsed.room in ("", o.area) and o.id not in excluded
@@ -250,15 +266,16 @@ class SemanticGraph:
             surfaces = [s for s in self._surfaces() if parsed.room in ("", s.area)]
             anchors = self._rank(parsed.anchor, surfaces + objects)
             if not anchors:
-                return []
+                return [], ""
             anchor = anchors[0][0]
+            anchor_id = _node_id(anchor)
             objects = [
                 o for o in objects if o is not anchor and self._related(o, anchor, parsed.relation)
             ]
         if not parsed.target:
-            return [ObjectMatch(o, 1.0) for o in objects]
+            return [ObjectMatch(o, 1.0) for o in sorted(objects, key=lambda obj: obj.id)], anchor_id
         ranked = self._rank_objects(parsed.target, objects, gated)
-        return [ObjectMatch(o, score) for o, score in ranked[: k or self.config.top_k]]
+        return [ObjectMatch(o, score) for o, score in ranked[: k or self.config.top_k]], anchor_id
 
     def resolve(self, text: str) -> list[ObjectMatch]:
         return self.select(self.parse(text))
@@ -269,7 +286,10 @@ class SemanticGraph:
         """Resolve a command to one object, candidates to ask about, or nothing."""
         return self.answer_batch([text])[0]
 
-    def answer_batch(self, texts: list[str], budget: Optional[int] = None) -> list[Answer]:
+    def answer_batch(
+        self, texts: list[str], budget: Optional[int] = None, *,
+        budget_share: Optional[float] = None, trace: Optional[list[QueryDecision]] = None,
+    ) -> list[Answer]:
         """Resolve several commands that share one VLM budget.
 
         Every command is parsed and narrowed to its calibrated set first. Those
@@ -277,29 +297,39 @@ class SemanticGraph:
         escalation candidates. With no budget all of them go to the VLM. With a
         budget, measured in grid cells (core.allocation.grid_tiles), an exact
         0/1 knapsack picks the ones with the largest expected gain that fit; the
-        rest are answered by CLIP's top match. Deterministic for fixed parses.
+        rest are answered by CLIP's top match. A budget share instead caps the
+        batch at that fraction of eligible grid cells, rounded down. An optional
+        trace records the actual decisions before any verifier is called.
         """
         plans = [self._plan(text) for text in texts]
-        chosen = set(self._allocate(plans, budget))
+        cells, chosen = self._schedule(plans, budget, budget_share)
+        if trace is not None:
+            trace.extend(self._decisions(plans, cells, chosen))
         answers = []
-        for i, (text, (parsed, kept, final)) in enumerate(zip(texts, plans)):
-            if final is not None:
-                answers.append(final)
+        for i, (text, plan) in enumerate(zip(texts, plans)):
+            if plan.final is not None:
+                answers.append(plan.final)
             elif i not in chosen:
-                answers.append(Answer("found", kept[:1]))
+                answers.append(Answer("found", plan.kept[:1]))
             else:
-                picked = self.verify(text, kept[: self.config.max_candidates])
-                answers.append(Answer("found", [picked], True) if picked else Answer("ask", kept, True))
+                picked = self.verify(text, plan.kept[: self.config.max_candidates])
+                answers.append(Answer("found", [picked], True) if picked else Answer("ask", plan.kept, True))
         return answers
+
+    def explain_batch(
+        self, texts: list[str], budget: Optional[int] = None, *, budget_share: Optional[float] = None
+    ) -> list[QueryDecision]:
+        """Run the production planner and scheduler without calling the verifier."""
+        plans = [self._plan(text) for text in texts]
+        return self._decisions(plans, *self._schedule(plans, budget, budget_share))
 
     def allocate(self, texts: list[str], budget: Optional[int] = None) -> list[int]:
         """Indices of the commands that would get the VLM under the budget. Calls no VLM."""
-        return self._allocate([self._plan(text) for text in texts], budget)
+        return sorted(self._schedule([self._plan(text) for text in texts], budget)[1])
 
     def escalation_cost(self, text: str) -> int:
         """Grid cells the VLM would receive for this command, 0 when it is not escalated."""
-        parsed, kept, final = self._plan(text)
-        return self._cost(kept) if final is None and self._escalates(parsed, kept) else 0
+        return self._eligible_cells(self._plan(text))
 
     def candidates(self, parsed: ParsedQuery) -> list[ObjectMatch]:
         """The conformal set: ranked matches the calibrated cutoff keeps, or the top one.
@@ -308,7 +338,10 @@ class SemanticGraph:
         score. With Mondrian calibration the cutoff is the one of the command's kind.
         """
         ranked = self.select(parsed, len(self.objects), gated=False)
-        cutoff = self._cutoff(parsed.kind)
+        return self._keep(ranked, parsed.kind)
+
+    def _keep(self, ranked: list[ObjectMatch], kind: str) -> list[ObjectMatch]:
+        cutoff = self._cutoff(kind)
         if cutoff is None:
             return ranked[:1]
         return [m for m, value in zip(ranked, self._conformity(ranked)) if value <= cutoff]
@@ -351,27 +384,48 @@ class SemanticGraph:
 
     # --- internals ---
 
-    def _plan(self, text: str) -> tuple[ParsedQuery, list[ObjectMatch], Optional[Answer]]:
+    def _plan(self, text: str) -> _Plan:
         """Parse and narrow one command; the Answer is set when no VLM decision is left."""
         parsed = self.parse(text)
+        ranked, anchor = self._select(parsed, len(self.objects), gated=False)
         if not parsed.target:
-            return parsed, [], Answer("list", self.select(parsed, len(self.objects)))
-        kept = self.candidates(parsed)
-        if not kept:
-            return parsed, kept, Answer("not_found")
-        return parsed, kept, None
+            return _Plan(parsed, anchor, ranked, ranked, Answer("list", ranked))
+        kept = self._keep(ranked, parsed.kind)
+        return _Plan(parsed, anchor, ranked, kept, None if kept else Answer("not_found"))
 
-    def _allocate(self, plans: list, budget: Optional[int]) -> list[int]:
-        """Escalation candidates, all of them or the knapsack's choice under a budget."""
-        waiting = [
-            i for i, (parsed, kept, final) in enumerate(plans)
-            if final is None and self._escalates(parsed, kept)
-        ]
+    def _eligible_cells(self, plan: _Plan) -> int:
+        if plan.final is None and self._escalates(plan.parsed, plan.kept):
+            return self._cost(plan.kept)
+        return 0
+
+    def _schedule(
+        self, plans: list[_Plan], budget: Optional[int], budget_share: Optional[float] = None
+    ) -> tuple[list[int], set[int]]:
+        cells = [self._eligible_cells(plan) for plan in plans]
+        waiting = [i for i, cost in enumerate(cells) if cost]
+        if budget_share is not None:
+            if budget is not None or not 0 <= budget_share <= 1:
+                raise ValueError("use either an absolute budget or a budget share in [0, 1]")
+            budget = math.floor(budget_share * sum(cells))
         if budget is None:
-            return waiting
-        gains = [self._gain(plans[i][0]) for i in waiting]
-        costs = [self._cost(plans[i][1]) for i in waiting]
-        return [waiting[j] for j in allocation.knapsack(gains, costs, budget)]
+            return cells, set(waiting)
+        budget = min(budget, sum(cells))
+        gains = [self._gain(plans[i].parsed) for i in waiting]
+        costs = [cells[i] for i in waiting]
+        return cells, {waiting[j] for j in allocation.knapsack(gains, costs, budget)}
+
+    def _decisions(self, plans: list[_Plan], cells: list[int], chosen: set[int]) -> list[QueryDecision]:
+        return [
+            QueryDecision(
+                anchor=plan.anchor,
+                ranked=tuple(match.obj.id for match in plan.ranked),
+                candidates=tuple(match.obj.id for match in plan.kept),
+                crops=tuple(match.obj.id for match in plan.kept[:self.config.max_candidates]) if i in chosen else (),
+                eligible_cells=cells[i],
+                escalated=i in chosen,
+            )
+            for i, plan in enumerate(plans)
+        ]
 
     def _escalates(self, parsed: ParsedQuery, kept: list[ObjectMatch]) -> bool:
         """A set too large to trust, a VLM to ask, and a kind the VLM helps."""
@@ -417,13 +471,14 @@ class SemanticGraph:
         """Score surfaces or objects against a text by name, best first."""
         if self.encoder is None:
             wanted = text.lower().replace(" ", "_")
-            return [
+            matches = [
                 (n, 1.0) for n in nodes if wanted in (_name(n), getattr(n, "category", None))
             ]
+            return sorted(matches, key=lambda pair: _node_id(pair[0]))
         query = self._embed(text)
         scored = [(n, float(self._embed(_name(n)) @ query)) for n in nodes]
         scored = [pair for pair in scored if pair[1] >= self.config.sim_min]
-        return sorted(scored, key=lambda pair: -pair[1])
+        return sorted(scored, key=lambda pair: (-pair[1], _node_id(pair[0])))
 
     def _fused(self, text: str) -> tuple[list[ObjectInstance], np.ndarray, np.ndarray]:
         """Every object, its image similarity to the text, and its fused score.
@@ -434,7 +489,7 @@ class SemanticGraph:
         broad word ("food") reaches the objects of that category.
         """
         query = self._embed(text)
-        everything = list(self.objects.values())
+        everything = sorted(self.objects.values(), key=lambda obj: obj.id)
         image = np.array([o.embedding @ query for o in everything])
         name = np.array([self._name_similarity(o, query) for o in everything])
         weight = self.config.name_weight
@@ -491,7 +546,7 @@ class SemanticGraph:
             for o, similarity, score in zip(everything, image, fused)
             if o.id in wanted and (not gated or similarity >= self.config.sim_min)
         ]
-        return sorted(scored, key=lambda pair: -pair[1])
+        return sorted(scored, key=lambda pair: (-pair[1], pair[0].id))
 
     def _conformity(self, ranked: list[ObjectMatch]) -> np.ndarray:
         """Per-candidate value; the set keeps candidates at or below the cutoff."""
@@ -529,6 +584,10 @@ def _z(values: np.ndarray) -> np.ndarray:
 def _name(node: Any) -> str:
     """Objects have a label, surfaces a name."""
     return node.label if isinstance(node, ObjectInstance) else node.name
+
+
+def _node_id(node: Surface | ObjectInstance) -> str:
+    return f"{node.area}/{node.name}" if isinstance(node, Surface) else node.id
 
 
 def _inside(polygon: list[tuple[float, float]], x: float, y: float) -> bool:

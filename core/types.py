@@ -183,6 +183,18 @@ class Answer:
     vlm_used: bool = False
 
 
+@dataclass(frozen=True)
+class QueryDecision:
+    """The decisions made before verification for one command in a batch."""
+
+    anchor: str
+    ranked: tuple[str, ...]
+    candidates: tuple[str, ...]
+    crops: tuple[str, ...]
+    eligible_cells: int
+    escalated: bool
+
+
 @dataclass
 class Discrepancy:
     """An object that is not where the house expects it to be."""
