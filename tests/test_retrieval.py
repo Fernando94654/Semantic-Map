@@ -119,7 +119,8 @@ def test_object_anchor_is_matched_by_name(graph):
 
 def test_anchor_then_target(graph):
     matches = graph.select(ParsedQuery(target="fruit", anchor="counter", relation="on"))
-    assert set(labels(matches)[:2]) == {"orange", "apple"}
+    # Every fruit on the counter, by category too, before anything else on it.
+    assert set(labels(matches)[:4]) == {"orange", "apple", "green_apple", "pear"}
 
 
 def test_parse_extracts_room_in_english(graph, llm):

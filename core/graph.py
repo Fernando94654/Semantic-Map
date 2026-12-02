@@ -34,7 +34,7 @@ from ports import LLM, VLM, ClipEncoder, Clock
 
 PARSE_PROMPT = """Split a household robot command into the object it asks for and where to look.
 Every value must be in English: translate the command first if it is in another language.
-- target: the object wanted, with its attributes. Empty if it is only described by its location.
+- target: the object wanted, with its attributes. Empty if it is only described by its location. If the command describes a need or a use instead of naming an object, write the concrete object that best fits it.
 - anchor: the object or piece of furniture it is located relative to. Never a room. Empty if none.
 - relation: "on" or "next_to" when there is an anchor, otherwise empty.
 - room: one of {rooms} when the command names a room, otherwise empty.
@@ -44,6 +44,7 @@ Every value must be in English: translate the command first if it is in another 
 "lo que está al lado de la cama" -> target "", anchor "bed", relation "next_to", room "", exclude []
 "dame la taza que está sobre la mesa de la sala" -> target "cup", anchor "table", relation "on", room "living_room", exclude []
 "tráeme una lata que no sea roja" -> target "can", anchor "", relation "", room "", exclude ["red can"]
+"algo para cuando llueve" -> target "umbrella", anchor "", relation "", room "", exclude []
 
 Command: {text}"""
 
@@ -428,14 +429,21 @@ class SemanticGraph:
         """Every object, its image similarity to the text, and its fused score.
 
         Image and name similarities live on different scales, so each is
-        z-scored over every object in the graph before they are mixed.
+        z-scored over every object in the graph before they are mixed. The
+        name similarity is the better of the label and the category, so a
+        broad word ("food") reaches the objects of that category.
         """
         query = self._embed(text)
         everything = list(self.objects.values())
         image = np.array([o.embedding @ query for o in everything])
-        name = np.array([self._embed(o.label) @ query for o in everything])
+        name = np.array([self._name_similarity(o, query) for o in everything])
         weight = self.config.name_weight
         return everything, image, (1 - weight) * _z(image) + weight * _z(name)
+
+    def _name_similarity(self, obj: ObjectInstance, query: np.ndarray) -> float:
+        """Text similarity of the query to the object's label or, if closer, its category."""
+        names = [obj.label] + ([obj.category] if obj.category else [])
+        return max(float(self._embed(n) @ query) for n in names)
 
     def _excluded(self, parsed: ParsedQuery) -> set[str]:
         """Ids of the objects that match something the command excludes.
